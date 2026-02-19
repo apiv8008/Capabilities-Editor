@@ -2,7 +2,7 @@
 
 ## Overview
 
-This roadmap evolves an existing Next.js 14 content editor into a multi-user newsletter production workspace. The existing foundation is solid — section-based editing, comments, review workflow, activity tracking, Slack notifications, and revision history are all built. Eight phases build the collaborative infrastructure on top: authorization hardening, data model foundation, SSO authentication, edition and department navigation, an enhanced editor with unified commenting, a two-step approval workflow, Jira import, and structured export. Phases are strictly ordered by dependency — each unlocks the next.
+This roadmap evolves an existing Next.js 14 content editor into a multi-user newsletter production workspace. The existing foundation is solid — section-based editing, comments, review workflow, activity tracking, Slack notifications, and revision history are all built. Eight phases build the collaborative infrastructure on top: authorization hardening, data model foundation, edition and department navigation, an enhanced editor with unified commenting, a two-step approval workflow, SSO authentication (deferred until core features are built), Jira import, and structured export. Feature phases are prioritized first; SSO slots in before real user onboarding.
 
 ## Phases
 
@@ -12,10 +12,10 @@ This roadmap evolves an existing Next.js 14 content editor into a multi-user new
 
 - [x] **Phase 0: Authorization Hardening** - Enforce ownership and role checks in all server actions before real users arrive (completed 2026-02-19)
 - [x] **Phase 1: Data Model Foundation** - Build the Edition > Department > Project schema that every feature depends on (completed 2026-02-19)
-- [ ] **Phase 2: SSO Authentication** - Replace password gate with Azure AD / Okta; auto-provision users by email
-- [ ] **Phase 3: Edition and Department Navigation** - Edition workspace, department board, project cards, newsletter-specific status labels
-- [ ] **Phase 4: Enhanced Editor and Unified Comments** - Tiptap rich text, inline (Google Docs-style) comments, comment resolution, freeform draft start
-- [ ] **Phase 5: Two-Step Approval Workflow** - PM accuracy confirmation, editor final approval, info requests, edit lock
+- [ ] **Phase 2: Edition and Department Navigation** - Edition workspace, department board, project cards, newsletter-specific status labels
+- [ ] **Phase 3: Enhanced Editor and Unified Comments** - Tiptap rich text, inline (Google Docs-style) comments, comment resolution, freeform draft start
+- [ ] **Phase 4: Two-Step Approval Workflow** - PM accuracy confirmation, editor final approval, info requests, edit lock
+- [ ] **Phase 5: SSO Authentication** - Replace password gate with Azure AD / Okta; auto-provision users by email (deferred — not needed until real user onboarding)
 - [ ] **Phase 6: Jira Integration** - Paste Jira epic link to auto-populate project fields (point-in-time import)
 - [ ] **Phase 7: Structured Export** - Export finalized editions as structured JSON/markdown for downstream Claude webpage generation
 
@@ -53,23 +53,9 @@ Plans:
 - [ ] 01-02-PLAN.md — Server actions migration (Post->Project rename) + new Edition/Department actions + Slack updates
 - [ ] 01-03-PLAN.md — Pages (/posts -> /projects routes) and components (PostEditor -> ProjectEditor) migration
 
-### Phase 2: SSO Authentication
-**Goal**: Users authenticate via company SSO (Azure AD or Okta); legacy password gate is removed; existing user records are preserved by email match
-**Depends on**: Phase 1
-**Requirements**: SSO-01, SSO-02, SSO-03
-**Success Criteria** (what must be TRUE):
-  1. A user can click "Sign in with [company provider]" and complete authentication through the company's identity provider without creating a separate password
-  2. A new employee authenticating for the first time is auto-provisioned with the correct role (PM by default, or editor if pre-assigned)
-  3. Existing user accounts are matched by email on first SSO login — their previous activity history and assignments are preserved
-  4. The legacy `APP_PASSWORD` authentication path is gone — attempting direct password login returns an error or is not offered
-**Plans**: TBD
-
-Plans:
-- (none yet — derived during plan-phase)
-
-### Phase 3: Edition and Department Navigation
+### Phase 2: Edition and Department Navigation
 **Goal**: The app is organized around newsletter editions; editors see all departments and projects at a glance; PMs land on their department with clear action items
-**Depends on**: Phase 2
+**Depends on**: Phase 1
 **Requirements**: DEPT-02, DEPT-03, PROJ-03, PROJ-04
 **Success Criteria** (what must be TRUE):
   1. An editor can create a newsletter edition (e.g., "Q1 2026 Capabilities"), see all editions with progress summaries, and navigate into any department
@@ -81,9 +67,9 @@ Plans:
 Plans:
 - (none yet — derived during plan-phase)
 
-### Phase 4: Enhanced Editor and Unified Comments
+### Phase 3: Enhanced Editor and Unified Comments
 **Goal**: The editor uses Tiptap rich text; inline (Google Docs-style) text-anchored comments work alongside existing section comments; comments can be resolved; projects can start as freeform drafts
-**Depends on**: Phase 3
+**Depends on**: Phase 2
 **Requirements**: CMNT-01, CMNT-02, CMNT-03, CMNT-04, PROJ-02, PROJ-05
 **Success Criteria** (what must be TRUE):
   1. A user can highlight any text in a project and leave a comment anchored to that exact passage — the comment appears in a sidebar panel next to the highlighted text
@@ -96,9 +82,9 @@ Plans:
 Plans:
 - (none yet — derived during plan-phase)
 
-### Phase 5: Two-Step Approval Workflow
+### Phase 4: Two-Step Approval Workflow
 **Goal**: Projects follow a tracked PM-then-editor approval chain; info requests surface specific PM action items; approved content is locked from accidental edits
-**Depends on**: Phase 4
+**Depends on**: Phase 3
 **Requirements**: APPR-01, APPR-02, APPR-03, APPR-04, INFO-01, INFO-02, INFO-03, INFO-04
 **Success Criteria** (what must be TRUE):
   1. A PM can confirm a project's accuracy (first approval step) — this action is visible to the editor and advances the project status
@@ -111,9 +97,23 @@ Plans:
 Plans:
 - (none yet — derived during plan-phase)
 
+### Phase 5: SSO Authentication
+**Goal**: Users authenticate via company SSO (Azure AD or Okta); legacy password gate is removed; existing user records are preserved by email match
+**Depends on**: Phase 1 (independent of feature phases — slot before real user onboarding)
+**Requirements**: SSO-01, SSO-02, SSO-03
+**Success Criteria** (what must be TRUE):
+  1. A user can click "Sign in with [company provider]" and complete authentication through the company's identity provider without creating a separate password
+  2. A new employee authenticating for the first time is auto-provisioned with the correct role (PM by default, or editor if pre-assigned)
+  3. Existing user accounts are matched by email on first SSO login — their previous activity history and assignments are preserved
+  4. The legacy `APP_PASSWORD` authentication path is gone — attempting direct password login returns an error or is not offered
+**Plans**: TBD
+
+Plans:
+- (none yet — derived during plan-phase)
+
 ### Phase 6: Jira Integration
 **Goal**: A PM or editor can paste a Jira epic URL into a project and auto-populate project fields from the epic and linked tasks
-**Depends on**: Phase 5
+**Depends on**: Phase 4
 **Requirements**: (none in v1 — JIRA-01, JIRA-02, JIRA-03 are v2)
 **Note**: This phase implements the link-based import capability that was deferred to v2 in REQUIREMENTS.md. It is included in this roadmap because PROJECT.md explicitly scopes it as a v1 feature ("Jira integration: link-based import"). Phase research is required before implementation — coordinate with Jira integration expert to validate custom field mapping against a live Jira instance.
 **Success Criteria** (what must be TRUE):
@@ -127,7 +127,7 @@ Plans:
 
 ### Phase 7: Structured Export
 **Goal**: An editor can export a finalized edition as structured JSON and/or markdown, formatted for downstream Claude webpage generation
-**Depends on**: Phase 5 (Phase 6 parallel-eligible after Phase 5)
+**Depends on**: Phase 4 (Phase 6 parallel-eligible after Phase 4)
 **Requirements**: EXPT-01, EXPT-02, EXPT-03
 **Success Criteria** (what must be TRUE):
   1. An editor can trigger an export of a finalized edition and download a JSON file that contains the full hierarchy: edition metadata, all departments, all projects with their sections and structured fields
@@ -142,15 +142,16 @@ Plans:
 
 **Execution Order:**
 Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
-(Phases 6 and 7 are parallelizable after Phase 5 completes)
+SSO (Phase 5) is independent of feature phases and can run anytime before user onboarding.
+Phases 6 and 7 are parallelizable after Phase 4 completes.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/3 | Complete    | 2026-02-19 |
-| 2. SSO Authentication | 0/? | Not started | - |
-| 3. Edition and Department Navigation | 0/? | Not started | - |
-| 4. Enhanced Editor and Unified Comments | 0/? | Not started | - |
-| 5. Two-Step Approval Workflow | 0/? | Not started | - |
+| 2. Edition and Department Navigation | 0/? | Not started | - |
+| 3. Enhanced Editor and Unified Comments | 0/? | Not started | - |
+| 4. Two-Step Approval Workflow | 0/? | Not started | - |
+| 5. SSO Authentication | 0/? | Not started | - |
 | 6. Jira Integration | 0/? | Not started | - |
 | 7. Structured Export | 0/? | Not started | - |
