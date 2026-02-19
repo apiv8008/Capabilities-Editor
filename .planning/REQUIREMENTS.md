@@ -76,6 +76,8 @@ Deferred to future release. Tracked but not in current roadmap.
 - **JIRA-02**: Bot scans recently completed Jira epics and suggests newsletter candidates
 - **JIRA-03**: Jira-sourced data is imported as a point-in-time snapshot (not live sync)
 
+**Note:** JIRA-01 and JIRA-03 are implemented in Phase 6 of the roadmap. PROJECT.md explicitly lists Jira link-based import as a v1 feature. These requirements should be moved to v1 when Phase 6 planning begins. JIRA-02 (project scanner bot) remains v2.
+
 ### Enhanced Notifications
 
 - **NOTF-01**: In-app notification center showing pending actions
@@ -108,44 +110,46 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | — | Pending |
-| AUTH-02 | — | Pending |
-| SSO-01 | — | Pending |
-| SSO-02 | — | Pending |
-| SSO-03 | — | Pending |
-| EDIT-01 | — | Pending |
-| EDIT-02 | — | Pending |
-| EDIT-03 | — | Pending |
-| DEPT-01 | — | Pending |
-| DEPT-02 | — | Pending |
-| DEPT-03 | — | Pending |
-| PROJ-01 | — | Pending |
-| PROJ-02 | — | Pending |
-| PROJ-03 | — | Pending |
-| PROJ-04 | — | Pending |
-| PROJ-05 | — | Pending |
-| PROJ-06 | — | Pending |
-| CMNT-01 | — | Pending |
-| CMNT-02 | — | Pending |
-| CMNT-03 | — | Pending |
-| CMNT-04 | — | Pending |
-| INFO-01 | — | Pending |
-| INFO-02 | — | Pending |
-| INFO-03 | — | Pending |
-| INFO-04 | — | Pending |
-| APPR-01 | — | Pending |
-| APPR-02 | — | Pending |
-| APPR-03 | — | Pending |
-| APPR-04 | — | Pending |
-| EXPT-01 | — | Pending |
-| EXPT-02 | — | Pending |
-| EXPT-03 | — | Pending |
+| AUTH-01 | Phase 0 | Pending |
+| AUTH-02 | Phase 0 | Pending |
+| SSO-01 | Phase 2 | Pending |
+| SSO-02 | Phase 2 | Pending |
+| SSO-03 | Phase 2 | Pending |
+| EDIT-01 | Phase 1 | Pending |
+| EDIT-02 | Phase 1 | Pending |
+| EDIT-03 | Phase 1 | Pending |
+| DEPT-01 | Phase 1 | Pending |
+| DEPT-02 | Phase 3 | Pending |
+| DEPT-03 | Phase 3 | Pending |
+| PROJ-01 | Phase 1 | Pending |
+| PROJ-02 | Phase 4 | Pending |
+| PROJ-03 | Phase 3 | Pending |
+| PROJ-04 | Phase 3 | Pending |
+| PROJ-05 | Phase 4 | Pending |
+| PROJ-06 | Phase 1 | Pending |
+| CMNT-01 | Phase 4 | Pending |
+| CMNT-02 | Phase 4 | Pending |
+| CMNT-03 | Phase 4 | Pending |
+| CMNT-04 | Phase 4 | Pending |
+| INFO-01 | Phase 5 | Pending |
+| INFO-02 | Phase 5 | Pending |
+| INFO-03 | Phase 5 | Pending |
+| INFO-04 | Phase 5 | Pending |
+| APPR-01 | Phase 5 | Pending |
+| APPR-02 | Phase 5 | Pending |
+| APPR-03 | Phase 5 | Pending |
+| APPR-04 | Phase 5 | Pending |
+| EXPT-01 | Phase 7 | Pending |
+| EXPT-02 | Phase 7 | Pending |
+| EXPT-03 | Phase 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 32 total
-- Mapped to phases: 0
-- Unmapped: 32
+- Mapped to phases: 32
+- Unmapped: 0
+
+**Phase 6 note:** Phase 6 (Jira Integration) implements the link-based import feature from PROJECT.md. The corresponding JIRA-01/JIRA-03 requirements are currently listed as v2 above. They will be moved to v1 and formally mapped to Phase 6 when Phase 6 planning begins.
 
 ---
 *Requirements defined: 2026-02-19*
-*Last updated: 2026-02-19 after initial definition*
+*Last updated: 2026-02-19 — traceability populated after roadmap creation*
