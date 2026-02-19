@@ -80,6 +80,7 @@ Recent decisions affecting current work:
 - [Phase 02]: EditionListView is client component (useState for collapse); EditionBoard and DepartmentColumn are server components
 - [Phase 02]: Status counts computed server-side in page component, passed to child components to avoid recomputation
 - [Phase 02]: Action items use status-based conditions only for Phase 2; comment-based deferred to Phase 3
+- [Phase 02]: PM dashboard urgency sort: waiting_for_info > pm_review > draft, then updatedAt desc
 
 ### Pending Todos
 
@@ -94,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-19T23:21:38.619Z
-**Stopped at:** Completed 02-02-PLAN.md
+**Last session:** 2026-02-19T23:22:03.258Z
+**Stopped at:** Completed 02-03-PLAN.md
 **Resume file:** None
