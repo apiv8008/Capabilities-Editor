@@ -46,8 +46,8 @@ async function main() {
     },
   });
 
-  // Templates
-  const standardTemplate = await prisma.template.upsert({
+  // Templates (unchanged)
+  await prisma.template.upsert({
     where: { id: 'tpl-standard' },
     update: {},
     create: {
@@ -103,169 +103,222 @@ async function main() {
     },
   });
 
-  // Sample posts
-  const post1 = await prisma.post.create({
+  // Edition > Department > Project hierarchy
+  const edition = await prisma.edition.create({
     data: {
-      title: 'New CI/CD Pipeline for Platform Services',
-      summary: 'Migrated all platform services to the new GitHub Actions pipeline with 40% faster builds.',
-      category: 'platform',
-      tags: 'ci-cd, github-actions, platform',
-      status: 'in_review',
-      ownerId: alice.id,
-      sections: {
+      name: 'Q1 2026 Capabilities',
+      status: 'in_progress',
+      description: 'First quarterly capabilities newsletter covering platform, observability, and developer experience updates.',
+      departments: {
         create: [
           {
-            heading: 'Problem / Context',
-            content: 'Our Jenkins-based CI/CD pipeline was becoming a bottleneck:\n- Average build time: **12 minutes**\n- Frequent flaky failures (3-5 per day)\n- Hard to debug and maintain\n- No caching across builds',
+            name: 'Platform Engineering',
+            pmId: bob.id,
             sortOrder: 0,
+            projects: {
+              create: [
+                {
+                  title: 'New CI/CD Pipeline for Platform Services',
+                  roughNotes: 'Migrated all platform services to GitHub Actions with 40% faster builds. Jenkins decommissioned. Cost savings ~$2k/month.',
+                  summary: 'Migrated all platform services to the new GitHub Actions pipeline with 40% faster builds.',
+                  status: 'pm_review',
+                  ownerId: bob.id,
+                  sections: {
+                    create: [
+                      {
+                        sectionType: 'whats_new',
+                        heading: "What's New",
+                        content: 'We migrated all 14 platform services to **GitHub Actions** with:\n- Parallel test execution\n- Docker layer caching\n- Automatic rollback on failure\n- Built-in PR preview environments\n\nAverage build time reduced from 12min to **7min** (40% faster). Flaky failure rate dropped to <1 per day.',
+                        sortOrder: 0,
+                      },
+                      {
+                        sectionType: 'impact',
+                        heading: 'Impact',
+                        content: '- Build time reduced from 12min to **7min** (40% faster)\n- Flaky failure rate dropped to <1 per day\n- All platform engineers now have self-service CI/CD\n- Cost savings: ~$2,000/month from decommissioning Jenkins',
+                        sortOrder: 1,
+                      },
+                      {
+                        sectionType: 'team_members',
+                        heading: 'Team Members',
+                        content: 'Built by the **Platform Engineering** team.\n- Lead: Bob Martinez\n- Contributors: Dave Kim, Alice Chen\n\nQuestions? Reach out in #platform-eng',
+                        sortOrder: 2,
+                      },
+                      {
+                        sectionType: 'custom',
+                        heading: 'How to Use',
+                        content: 'All platform services are already migrated. For new services:\n1. Use the `platform-service-template` repo\n2. GitHub Actions workflows are included by default\n3. See the [migration guide](https://wiki.internal/ci-migration) for custom setups',
+                        sortOrder: 3,
+                      },
+                      {
+                        sectionType: 'custom',
+                        heading: 'Links / Resources',
+                        content: '- [Migration guide](https://wiki.internal/ci-migration)\n- [GitHub Actions dashboard](https://github.com/org/actions)\n- [Runbook: CI/CD troubleshooting](https://wiki.internal/ci-runbook)',
+                        sortOrder: 4,
+                      },
+                      {
+                        sectionType: 'team_member_quotes',
+                        heading: 'Team Member Quotes',
+                        content: '> "The new pipeline cut our deploy time in half. No more babysitting Jenkins." -- Dave Kim',
+                        sortOrder: 5,
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
           },
           {
-            heading: 'What Changed',
-            content: 'We migrated all 14 platform services to **GitHub Actions** with:\n- Parallel test execution\n- Docker layer caching\n- Automatic rollback on failure\n- Built-in PR preview environments',
+            name: 'Observability',
+            pmId: carol.id,
             sortOrder: 1,
+            projects: {
+              create: [
+                {
+                  title: 'Unified Error Tracking with Sentry',
+                  roughNotes: 'Consolidated error tracking from 3 tools into single Sentry org. MTTD reduced by 60%.',
+                  summary: 'All services now report to a single Sentry org with standardized error grouping.',
+                  status: 'published',
+                  ownerId: carol.id,
+                  sections: {
+                    create: [
+                      {
+                        sectionType: 'whats_new',
+                        heading: "What's New",
+                        content: 'Consolidated all error reporting into a single **Sentry organization** with:\n- Standardized SDK configuration\n- Automatic release tracking\n- Source map uploads in CI\n- Slack alerts for new error spikes',
+                        sortOrder: 0,
+                      },
+                      {
+                        sectionType: 'impact',
+                        heading: 'Impact',
+                        content: 'Mean time to detect errors reduced by **60%**. All teams now have a single pane of glass for error monitoring. Engineers no longer need to check 3 different tools.',
+                        sortOrder: 1,
+                      },
+                      {
+                        sectionType: 'team_members',
+                        heading: 'Team Members',
+                        content: 'Carol Patel (Observability team lead)\n\nSetup questions? Reach out in #observability',
+                        sortOrder: 2,
+                      },
+                      {
+                        sectionType: 'custom',
+                        heading: 'How to Use',
+                        content: 'Add the Sentry SDK to your service. See [setup guide](https://wiki.internal/sentry-setup).\n\nLinks:\n- [Sentry dashboard](https://sentry.io/org)\n- [Setup guide](https://wiki.internal/sentry-setup)',
+                        sortOrder: 3,
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
           },
           {
-            heading: 'Impact / Why It Matters',
-            content: '- Build time reduced from 12min to **7min** (40% faster)\n- Flaky failure rate dropped to <1 per day\n- All platform engineers now have self-service CI/CD\n- Cost savings: ~$2,000/month from decommissioning Jenkins',
+            name: 'Developer Experience',
+            pmId: dave.id,
             sortOrder: 2,
-          },
-          {
-            heading: 'How to Use',
-            content: 'All platform services are already migrated. For new services:\n1. Use the `platform-service-template` repo\n2. GitHub Actions workflows are included by default\n3. See the [migration guide](https://wiki.internal/ci-migration) for custom setups',
-            sortOrder: 3,
-          },
-          {
-            heading: 'Links / Resources',
-            content: '- [Migration guide](https://wiki.internal/ci-migration)\n- [GitHub Actions dashboard](https://github.com/org/actions)\n- [Runbook: CI/CD troubleshooting](https://wiki.internal/ci-runbook)',
-            sortOrder: 4,
-          },
-          {
-            heading: 'Credits / Owners',
-            content: 'Built by the **Platform Engineering** team.\n- Lead: Alice Chen\n- Contributors: Dave Kim, Bob Martinez\n\nQuestions? Reach out in #platform-eng',
-            sortOrder: 5,
+            projects: {
+              create: [
+                {
+                  title: 'Slack Bot for On-Call Rotation',
+                  roughNotes: 'Quick win: a Slack bot that shows who is currently on-call for any team. Type /oncall [team] in Slack. No more digging through PagerDuty.',
+                  summary: '',
+                  status: 'draft',
+                  ownerId: dave.id,
+                  sections: {
+                    create: [
+                      {
+                        sectionType: 'whats_new',
+                        heading: "What's New",
+                        content: 'Built a Slack bot that responds to `/oncall [team]` with the current on-call person and their contact info.',
+                        sortOrder: 0,
+                      },
+                      {
+                        sectionType: 'impact',
+                        heading: 'Impact',
+                        content: 'No more digging through PagerDuty to find who is on-call. Instant answer in Slack.',
+                        sortOrder: 1,
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
           },
         ],
       },
-      activityEvents: {
-        create: [
-          { action: 'created', details: 'Post created', userId: alice.id },
-          { action: 'status_changed', details: 'Status changed from draft to in_review', userId: alice.id },
-        ],
+    },
+    include: {
+      departments: {
+        include: {
+          projects: true,
+        },
       },
-      reviewAssignments: {
-        create: [
-          { reviewerId: bob.id, status: 'pending' },
-          { reviewerId: dave.id, status: 'approved', decidedAt: new Date() },
-        ],
-      },
+    },
+  });
+
+  // Get project references for comments, reviews, and activity events
+  const platformDept = edition.departments.find((d) => d.name === 'Platform Engineering')!;
+  const observabilityDept = edition.departments.find((d) => d.name === 'Observability')!;
+  const devExpDept = edition.departments.find((d) => d.name === 'Developer Experience')!;
+
+  const cicdProject = platformDept.projects[0];
+  const sentryProject = observabilityDept.projects[0];
+  const slackBotProject = devExpDept.projects[0];
+
+  // Sample comments
+  await prisma.comment.create({
+    data: {
+      content: 'Great writeup! Can you add the cost comparison to the Impact section?',
+      projectId: cicdProject.id,
+      authorId: alice.id,
     },
   });
 
   await prisma.comment.create({
     data: {
-      content: 'Great writeup! Can you add the cost comparison to the Impact section?',
-      postId: post1.id,
+      content: 'The Sentry setup guide link needs updating -- the wiki page moved.',
+      projectId: sentryProject.id,
       authorId: bob.id,
     },
   });
 
-  const post2 = await prisma.post.create({
+  // Review assignments
+  await prisma.reviewAssignment.create({
     data: {
-      title: 'Unified Error Tracking with Sentry',
-      summary: 'All services now report to a single Sentry org with standardized error grouping.',
-      category: 'tooling',
-      tags: 'observability, sentry, monitoring',
-      status: 'published',
-      ownerId: carol.id,
-      sections: {
-        create: [
-          {
-            heading: 'Problem / Context',
-            content: 'Error tracking was fragmented across 3 different tools (Sentry, Bugsnag, custom logging). Engineers spent too much time correlating errors across systems.',
-            sortOrder: 0,
-          },
-          {
-            heading: 'What Changed',
-            content: 'Consolidated all error reporting into a single **Sentry organization** with:\n- Standardized SDK configuration\n- Automatic release tracking\n- Source map uploads in CI\n- Slack alerts for new error spikes',
-            sortOrder: 1,
-          },
-          {
-            heading: 'Impact / Why It Matters',
-            content: 'Mean time to detect errors reduced by **60%**. All teams now have a single pane of glass for error monitoring.',
-            sortOrder: 2,
-          },
-          {
-            heading: 'How to Use',
-            content: 'Add the Sentry SDK to your service. See [setup guide](https://wiki.internal/sentry-setup).',
-            sortOrder: 3,
-          },
-          {
-            heading: 'Links / Resources',
-            content: '- [Sentry dashboard](https://sentry.io/org)\n- [Setup guide](https://wiki.internal/sentry-setup)',
-            sortOrder: 4,
-          },
-          {
-            heading: 'Credits / Owners',
-            content: 'Carol Patel (Observability team)',
-            sortOrder: 5,
-          },
-        ],
-      },
-      activityEvents: {
-        create: [
-          { action: 'created', details: 'Post created', userId: carol.id },
-          { action: 'status_changed', details: 'Status changed from draft to in_review', userId: carol.id },
-          { action: 'approved', details: 'Bob Martinez approved', userId: bob.id },
-          { action: 'status_changed', details: 'Status changed from in_review to published', userId: carol.id },
-        ],
-      },
+      projectId: cicdProject.id,
+      reviewerId: alice.id,
+      status: 'pending',
     },
   });
 
-  const post3 = await prisma.post.create({
+  await prisma.reviewAssignment.create({
     data: {
-      title: 'Slack Bot for On-Call Rotation',
-      summary: 'Quick win: a Slack bot that shows who is currently on-call for any team.',
-      category: 'tooling',
-      tags: 'slack, on-call, quick-win',
-      status: 'draft',
-      ownerId: dave.id,
-      sections: {
-        create: [
-          {
-            heading: 'What Changed',
-            content: 'Built a Slack bot that responds to `/oncall [team]` with the current on-call person and their contact info.',
-            sortOrder: 0,
-          },
-          {
-            heading: 'Why It Matters',
-            content: 'No more digging through PagerDuty to find who is on-call. Instant answer in Slack.',
-            sortOrder: 1,
-          },
-          {
-            heading: 'How to Use',
-            content: 'Type `/oncall platform` in any Slack channel.',
-            sortOrder: 2,
-          },
-          {
-            heading: 'Owner',
-            content: 'Dave Kim',
-            sortOrder: 3,
-          },
-        ],
-      },
-      activityEvents: {
-        create: [
-          { action: 'created', details: 'Post created', userId: dave.id },
-        ],
-      },
+      projectId: sentryProject.id,
+      reviewerId: alice.id,
+      status: 'approved',
+      decidedAt: new Date(),
     },
+  });
+
+  // Activity events
+  await prisma.activityEvent.createMany({
+    data: [
+      { action: 'created', details: 'Project created', projectId: cicdProject.id, userId: bob.id },
+      { action: 'status_changed', details: 'Status changed from draft to pm_review', projectId: cicdProject.id, userId: bob.id },
+      { action: 'created', details: 'Project created', projectId: sentryProject.id, userId: carol.id },
+      { action: 'status_changed', details: 'Status changed from draft to published', projectId: sentryProject.id, userId: carol.id },
+      { action: 'approved', details: 'Alice Chen approved', projectId: sentryProject.id, userId: alice.id },
+      { action: 'created', details: 'Project created', projectId: slackBotProject.id, userId: dave.id },
+      { action: 'created', details: 'Edition created: Q1 2026 Capabilities', editionId: edition.id, userId: alice.id },
+    ],
   });
 
   console.log('Seeded:');
   console.log(`  - 4 users (alice, bob, carol, dave)`);
   console.log(`  - 3 templates`);
-  console.log(`  - 3 sample posts`);
+  console.log(`  - 1 edition: "${edition.name}"`);
+  console.log(`  - 3 departments (Platform Engineering, Observability, Developer Experience)`);
+  console.log(`  - 3 projects with ${cicdProject.title ? 'sections' : 'data'}`);
+  console.log(`  - 2 comments, 2 review assignments, 7 activity events`);
 }
 
 main()
