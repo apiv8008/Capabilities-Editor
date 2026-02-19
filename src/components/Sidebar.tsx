@@ -3,18 +3,26 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { clsx } from 'clsx';
+import { EditionSwitcher } from '@/components/EditionSwitcher';
 
-const navItems = [
-  { href: '/', label: 'Dashboard', icon: HomeIcon },
-  { href: '/projects', label: 'All Projects', icon: DocIcon },
-  { href: '/projects/new', label: 'New Project', icon: PlusIcon },
-  { href: '/templates', label: 'Templates', icon: TemplateIcon },
-  { href: '/activity', label: 'Activity', icon: ActivityIcon },
-];
+function getNavItems(role: string) {
+  return [
+    { href: '/', label: role === 'editor' ? 'Editions' : 'Dashboard', icon: HomeIcon },
+    { href: '/projects', label: 'All Projects', icon: DocIcon },
+    { href: '/projects/new', label: 'New Project', icon: PlusIcon },
+    { href: '/templates', label: 'Templates', icon: TemplateIcon },
+    { href: '/activity', label: 'Activity', icon: ActivityIcon },
+  ];
+}
 
 export function Sidebar({ user }: { user: { id: string; name: string; role: string } }) {
   const pathname = usePathname();
   const router = useRouter();
+  const navItems = getNavItems(user.role);
+
+  // Extract edition ID from pathname if on an edition page
+  const editionMatch = pathname.match(/^\/editions\/([^/]+)/);
+  const currentEditionId = editionMatch ? editionMatch[1] : undefined;
 
   async function handleLogout() {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -32,6 +40,12 @@ export function Sidebar({ user }: { user: { id: string; name: string; role: stri
           <span className="font-semibold text-sm text-gray-900">Cap Editor</span>
         </Link>
       </div>
+
+      {user.role === 'editor' && (
+        <div className="px-3 py-2 border-b border-gray-200">
+          <EditionSwitcher currentEditionId={currentEditionId} />
+        </div>
+      )}
 
       <nav className="flex-1 p-3 space-y-0.5">
         {navItems.map((item) => {
