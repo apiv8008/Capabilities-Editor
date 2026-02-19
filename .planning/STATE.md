@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-19)
 **Phase:** 0 of 8 (Authorization Hardening)
 **Current Plan:** 2
 **Total Plans in Phase:** 2
-**Status:** Ready to execute
+**Status:** Phase complete — ready for verification
 **Last activity:** 2026-02-19
 
 Progress: [░░░░░░░░░░] 0%
@@ -35,6 +35,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: N/A (first plan)
 
 *Updated after each plan completion*
+| Phase 00 P02 | 5min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -52,6 +53,9 @@ Recent decisions affecting current work:
 - [Phase 00]: Auth errors use plain Error; authorization errors use AuthorizationError (distinct error classes)
 - [Phase 00]: Authorization guards are pure synchronous functions (no Prisma, no async) for testability
 - [Phase 00]: Role field stays String (not Prisma enum) for SQLite compatibility
+- [Phase 00]: changeStatus simplified: requireAuth() returns user with name, eliminating separate DB lookup
+- [Phase 00]: PM ownerId filter applied as base constraint before URL-param filters, preventing scope escape
+- [Phase 00]: Pages use getCurrentUser (null-returning) not requireAuth (throwing) for read-only context
 
 ### Pending Todos
 
@@ -66,6 +70,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-19
-**Stopped at:** Completed 00-01-PLAN.md (Authorization Foundation)
+**Last session:** 2026-02-19T19:08:26.259Z
+**Stopped at:** Completed 00-02-PLAN.md (Server Action Authorization Retrofit)
 **Resume file:** None
