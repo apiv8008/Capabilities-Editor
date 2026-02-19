@@ -10,10 +10,10 @@ See: .planning/PROJECT.md (updated 2026-02-19)
 ## Current Position
 
 **Phase:** 2 of 8 (Edition and Department Navigation)
-**Current Plan:** 2 of 3
+**Current Plan:** 3
 **Total Plans in Phase:** 3
-**Status:** In progress
-**Last activity:** 2026-02-20
+**Status:** Phase complete — ready for verification
+**Last activity:** 2026-02-19
 
 Progress: [###░░░░░░░] 25%
 
@@ -40,6 +40,8 @@ Progress: [###░░░░░░░] 25%
 - Trend: Stable (~4min)
 
 *Updated after each plan completion*
+| Phase 02 P02 | 3min | 2 tasks | 4 files |
+| Phase 02 P03 | 3min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -74,6 +76,10 @@ Recent decisions affecting current work:
 - [Phase 02]: EditionSwitcher extracts currentEditionId from URL pathname via regex, not from server context
 - [Phase 02]: Root page shows CreateEditionForm inline (not modal) when no editions exist
 - [Phase 02]: Sidebar nav label changes from 'Dashboard' to 'Editions' for editor role
+- [Phase 02]: DepartmentWithProjects type exported from page.tsx for shared use by EditionBoard, DepartmentColumn, and EditionListView
+- [Phase 02]: EditionListView is client component (useState for collapse); EditionBoard and DepartmentColumn are server components
+- [Phase 02]: Status counts computed server-side in page component, passed to child components to avoid recomputation
+- [Phase 02]: Action items use status-based conditions only for Phase 2; comment-based deferred to Phase 3
 
 ### Pending Todos
 
@@ -88,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-19T23:14:20Z
-**Stopped at:** Completed 02-01-PLAN.md
-**Resume file:** .planning/phases/02-edition-department-navigation/02-01-SUMMARY.md
+**Last session:** 2026-02-19T23:21:38.619Z
+**Stopped at:** Completed 02-02-PLAN.md
+**Resume file:** None

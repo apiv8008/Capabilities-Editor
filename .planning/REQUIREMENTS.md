@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PROJ-01**: Editor or PM can create a project within a department
 - [x] **PROJ-02**: Project can start as a freeform rough summary (couple of sentences) before being structured
 - [x] **PROJ-03**: Project card shows status indicator (who needs to act, what's missing)
-- [ ] **PROJ-04**: Project card board view shows at-a-glance status of all projects in an edition
+- [x] **PROJ-04**: Project card board view shows at-a-glance status of all projects in an edition
 - [x] **PROJ-05**: Project content can be progressively structured into sections when ready
 - [x] **PROJ-06**: Newsletter-specific status labels replace generic ones (Waiting for Info, PM Review, Editor Approved, etc.)
 
@@ -124,7 +124,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROJ-01 | Phase 1 | Complete |
 | PROJ-02 | Phase 4 | Complete |
 | PROJ-03 | Phase 3 | Complete |
-| PROJ-04 | Phase 3 | Pending |
+| PROJ-04 | Phase 3 | Complete |
 | PROJ-05 | Phase 4 | Complete |
 | PROJ-06 | Phase 1 | Complete |
 | CMNT-01 | Phase 4 | Pending |
