@@ -46,10 +46,12 @@ Plans:
   3. A Project record belongs to a Department, carries newsletter-specific status labels (Waiting for Info, PM Review, Editor Approved, etc.), and can hold freeform text or structured sections
   4. ApprovalStep, InlineComment, and InlineCommentReply models exist in the schema with correct relations for use in later phases
   5. All Prisma migrations apply cleanly against both SQLite (dev) and PostgreSQL (prod) schemas
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- (none yet — derived during plan-phase)
+- [ ] 01-01-PLAN.md — Prisma schema (Edition, Department, Project hierarchy + scaffolded models), constants, and seed data
+- [ ] 01-02-PLAN.md — Server actions migration (Post->Project rename) + new Edition/Department actions + Slack updates
+- [ ] 01-03-PLAN.md — Pages (/posts -> /projects routes) and components (PostEditor -> ProjectEditor) migration
 
 ### Phase 2: SSO Authentication
 **Goal**: Users authenticate via company SSO (Azure AD or Okta); legacy password gate is removed; existing user records are preserved by email match
@@ -145,7 +147,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
-| 1. Data Model Foundation | 0/? | Not started | - |
+| 1. Data Model Foundation | 0/3 | Not started | - |
 | 2. SSO Authentication | 0/? | Not started | - |
 | 3. Edition and Department Navigation | 0/? | Not started | - |
 | 4. Enhanced Editor and Unified Comments | 0/? | Not started | - |
