@@ -10,7 +10,7 @@ This roadmap evolves an existing Next.js 14 content editor into a multi-user new
 - Integer phases (0, 1, 2, ...): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 0: Authorization Hardening** - Enforce ownership and role checks in all server actions before real users arrive
+- [x] **Phase 0: Authorization Hardening** - Enforce ownership and role checks in all server actions before real users arrive (completed 2026-02-19)
 - [ ] **Phase 1: Data Model Foundation** - Build the Edition > Department > Project schema that every feature depends on
 - [ ] **Phase 2: SSO Authentication** - Replace password gate with Azure AD / Okta; auto-provision users by email
 - [ ] **Phase 3: Edition and Department Navigation** - Edition workspace, department board, project cards, newsletter-specific status labels
@@ -144,7 +144,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Authorization Hardening | 0/2 | Planning complete | - |
+| 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/? | Not started | - |
 | 2. SSO Authentication | 0/? | Not started | - |
 | 3. Edition and Department Navigation | 0/? | Not started | - |
