@@ -5,37 +5,38 @@
 See: .planning/PROJECT.md (updated 2026-02-19)
 
 **Core value:** Every project draft has a clear status — who owns the next action, what's missing, and what's approved — so nothing falls through the cracks between editor and PMs.
-**Current focus:** Phase 0 — Authorization Hardening
+**Current focus:** Phase 1 — Data Model Foundation
 
 ## Current Position
 
-**Phase:** 0 of 8 (Authorization Hardening)
-**Current Plan:** Not started
-**Total Plans in Phase:** 2
-**Status:** Milestone complete
+**Phase:** 1 of 8 (Data Model Foundation)
+**Current Plan:** 2 of 3
+**Total Plans in Phase:** 3
+**Status:** In progress
 **Last activity:** 2026-02-19
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [##░░░░░░░░] 12%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 3
 - Average duration: 4min
-- Total execution time: 4min
+- Total execution time: 13min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 00 P01 | 1 | 4min | 4min |
+| Phase 00 P02 | 1 | 5min | 5min |
+| Phase 01 P01 | 1 | 4min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 4min
-- Trend: N/A (first plan)
+- Last 5 plans: 4min, 5min, 4min
+- Trend: Stable (~4min)
 
 *Updated after each plan completion*
-| Phase 00 P02 | 5min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -56,6 +57,10 @@ Recent decisions affecting current work:
 - [Phase 00]: changeStatus simplified: requireAuth() returns user with name, eliminating separate DB lookup
 - [Phase 00]: PM ownerId filter applied as base constraint before URL-param filters, preventing scope escape
 - [Phase 00]: Pages use getCurrentUser (null-returning) not requireAuth (throwing) for read-only context
+- [Phase 01]: All status fields use String (not Prisma enum) for SQLite/PostgreSQL compatibility
+- [Phase 01]: ActivityEvent.projectId made nullable to support edition-level and department-level events
+- [Phase 01]: roughNotes field on Project for freeform content (not a special section type)
+- [Phase 01]: Free-movement status transitions: all statuses can transition to any other (informational labels)
 
 ### Pending Todos
 
@@ -70,6 +75,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-19T20:50:25.362Z
-**Stopped at:** Phase 1 context gathered
-**Resume file:** .planning/phases/01-data-model-foundation/01-CONTEXT.md
+**Last session:** 2026-02-19T21:23:00Z
+**Stopped at:** Completed 01-01-PLAN.md
+**Resume file:** .planning/phases/01-data-model-foundation/01-01-SUMMARY.md

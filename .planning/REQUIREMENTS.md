@@ -20,24 +20,24 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Editions
 
-- [ ] **EDIT-01**: Editor can create a newsletter edition (e.g., "Q1 2026 Capabilities")
+- [x] **EDIT-01**: Editor can create a newsletter edition (e.g., "Q1 2026 Capabilities")
 - [ ] **EDIT-02**: Editor can view all editions with progress summary
-- [ ] **EDIT-03**: Edition has a status lifecycle (draft → in progress → published)
+- [x] **EDIT-03**: Edition has a status lifecycle (draft → in progress → published)
 
 ### Departments
 
-- [ ] **DEPT-01**: Editor can create departments within an edition
-- [ ] **DEPT-02**: PMs are assigned to departments and see only their department's projects
+- [x] **DEPT-01**: Editor can create departments within an edition
+- [x] **DEPT-02**: PMs are assigned to departments and see only their department's projects
 - [ ] **DEPT-03**: Editor can view all departments and their project status at a glance
 
 ### Projects
 
 - [ ] **PROJ-01**: Editor or PM can create a project within a department
-- [ ] **PROJ-02**: Project can start as a freeform rough summary (couple of sentences) before being structured
+- [x] **PROJ-02**: Project can start as a freeform rough summary (couple of sentences) before being structured
 - [ ] **PROJ-03**: Project card shows status indicator (who needs to act, what's missing)
 - [ ] **PROJ-04**: Project card board view shows at-a-glance status of all projects in an edition
-- [ ] **PROJ-05**: Project content can be progressively structured into sections when ready
-- [ ] **PROJ-06**: Newsletter-specific status labels replace generic ones (Waiting for Info, PM Review, Editor Approved, etc.)
+- [x] **PROJ-05**: Project content can be progressively structured into sections when ready
+- [x] **PROJ-06**: Newsletter-specific status labels replace generic ones (Waiting for Info, PM Review, Editor Approved, etc.)
 
 ### Commenting
 
@@ -115,18 +115,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SSO-01 | Phase 2 | Pending |
 | SSO-02 | Phase 2 | Pending |
 | SSO-03 | Phase 2 | Pending |
-| EDIT-01 | Phase 1 | Pending |
+| EDIT-01 | Phase 1 | Complete |
 | EDIT-02 | Phase 1 | Pending |
-| EDIT-03 | Phase 1 | Pending |
-| DEPT-01 | Phase 1 | Pending |
-| DEPT-02 | Phase 3 | Pending |
+| EDIT-03 | Phase 1 | Complete |
+| DEPT-01 | Phase 1 | Complete |
+| DEPT-02 | Phase 3 | Complete |
 | DEPT-03 | Phase 3 | Pending |
 | PROJ-01 | Phase 1 | Pending |
-| PROJ-02 | Phase 4 | Pending |
+| PROJ-02 | Phase 4 | Complete |
 | PROJ-03 | Phase 3 | Pending |
 | PROJ-04 | Phase 3 | Pending |
-| PROJ-05 | Phase 4 | Pending |
-| PROJ-06 | Phase 1 | Pending |
+| PROJ-05 | Phase 4 | Complete |
+| PROJ-06 | Phase 1 | Complete |
 | CMNT-01 | Phase 4 | Pending |
 | CMNT-02 | Phase 4 | Pending |
 | CMNT-03 | Phase 4 | Pending |
