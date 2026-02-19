@@ -30,10 +30,11 @@ This roadmap evolves an existing Next.js 14 content editor into a multi-user new
   2. An editor can perform mutations on any project regardless of who created it
   3. PMs cannot access editor-only actions (e.g., final approval, edition management) — server enforces this, not just UI gates
   4. Role field on User is read and enforced in every mutation server action
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- (none yet — derived during plan-phase)
+- [ ] 00-01-PLAN.md — Role remapping (pm/editor) and authorization module foundation
+- [ ] 00-02-PLAN.md — Retrofit all 13 server actions and update page visibility scoping
 
 ### Phase 1: Data Model Foundation
 **Goal**: The Edition > Department > Project hierarchy exists in the database and all downstream UI and logic can be built on it
@@ -143,7 +144,7 @@ Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Authorization Hardening | 0/? | Not started | - |
+| 0. Authorization Hardening | 0/2 | Planning complete | - |
 | 1. Data Model Foundation | 0/? | Not started | - |
 | 2. SSO Authentication | 0/? | Not started | - |
 | 3. Edition and Department Navigation | 0/? | Not started | - |
