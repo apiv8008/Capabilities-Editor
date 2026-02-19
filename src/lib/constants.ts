@@ -63,6 +63,16 @@ export const PROJECT_STATUS_TRANSITIONS: Record<ProjectStatus, ProjectStatus[]> 
   published: ['draft', 'waiting_for_info', 'pm_review', 'editor_review', 'approved'],
 };
 
+// Action hints for project cards — colored dot + text indicating who needs to act
+export const ACTION_HINTS: Record<ProjectStatus, { dotColor: string; color: string; text: string }> = {
+  draft:            { dotColor: 'bg-amber-500',   color: 'text-amber-700',   text: 'PM: Write content' },
+  waiting_for_info: { dotColor: 'bg-red-500',     color: 'text-red-700',     text: 'PM: Respond to request' },
+  pm_review:        { dotColor: 'bg-blue-500',    color: 'text-blue-700',    text: 'PM: Review accuracy' },
+  editor_review:    { dotColor: 'bg-purple-500',  color: 'text-purple-700',  text: 'Editor: Review' },
+  approved:         { dotColor: 'bg-emerald-500', color: 'text-emerald-700', text: 'Ready' },
+  published:        { dotColor: 'bg-gray-400',    color: 'text-gray-500',    text: 'Published' },
+};
+
 // Section types (flexible - may change in the future)
 export const SECTION_TYPES = [
   'title',
