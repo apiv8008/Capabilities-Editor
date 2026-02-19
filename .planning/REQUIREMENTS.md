@@ -21,18 +21,18 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Editions
 
 - [x] **EDIT-01**: Editor can create a newsletter edition (e.g., "Q1 2026 Capabilities")
-- [ ] **EDIT-02**: Editor can view all editions with progress summary
+- [x] **EDIT-02**: Editor can view all editions with progress summary
 - [x] **EDIT-03**: Edition has a status lifecycle (draft → in progress → published)
 
 ### Departments
 
 - [x] **DEPT-01**: Editor can create departments within an edition
 - [x] **DEPT-02**: PMs are assigned to departments and see only their department's projects
-- [ ] **DEPT-03**: Editor can view all departments and their project status at a glance
+- [x] **DEPT-03**: Editor can view all departments and their project status at a glance
 
 ### Projects
 
-- [ ] **PROJ-01**: Editor or PM can create a project within a department
+- [x] **PROJ-01**: Editor or PM can create a project within a department
 - [x] **PROJ-02**: Project can start as a freeform rough summary (couple of sentences) before being structured
 - [ ] **PROJ-03**: Project card shows status indicator (who needs to act, what's missing)
 - [ ] **PROJ-04**: Project card board view shows at-a-glance status of all projects in an edition
@@ -116,12 +116,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SSO-02 | Phase 2 | Pending |
 | SSO-03 | Phase 2 | Pending |
 | EDIT-01 | Phase 1 | Complete |
-| EDIT-02 | Phase 1 | Pending |
+| EDIT-02 | Phase 1 | Complete |
 | EDIT-03 | Phase 1 | Complete |
 | DEPT-01 | Phase 1 | Complete |
 | DEPT-02 | Phase 3 | Complete |
-| DEPT-03 | Phase 3 | Pending |
-| PROJ-01 | Phase 1 | Pending |
+| DEPT-03 | Phase 3 | Complete |
+| PROJ-01 | Phase 1 | Complete |
 | PROJ-02 | Phase 4 | Complete |
 | PROJ-03 | Phase 3 | Pending |
 | PROJ-04 | Phase 3 | Pending |
