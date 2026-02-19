@@ -79,10 +79,12 @@ Plans:
   3. An editor can mark a comment as resolved — it disappears from the active comment panel and no longer clutters the view
   4. Existing section-scoped comments continue to appear and function alongside new inline comments — no existing comment data is lost
   5. A PM can create a project with just a couple of sentences (freeform) and later promote it to structured sections when ready
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- (none yet — derived during plan-phase)
+- [ ] 03-01-PLAN.md — Tiptap v3 installation, custom comment mark extension, TiptapEditor component, EditorToolbar, content migration utility
+- [ ] 03-02-PLAN.md — Inline comment server actions (create, resolve, reopen, reply) and project page data fetching
+- [ ] 03-03-PLAN.md — ProjectEditor refactor to Tiptap, CommentBubbleMenu, UnifiedCommentPanel, and project page wiring
 
 ### Phase 4: Two-Step Approval Workflow
 **Goal**: Projects follow a tracked PM-then-editor approval chain; info requests surface specific PM action items; approved content is locked from accidental edits
@@ -121,7 +123,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. A user can paste a Jira epic URL into a project field and trigger an import — the project title, description, and available structured fields are populated from the Jira epic
   2. The import is a one-time snapshot with a visible timestamp ("Last imported from Jira: Feb 19, 2026") — it does not auto-sync or overwrite subsequent manual edits without explicit re-import
-  3. If the Jira epic cannot be fetched (wrong URL, auth failure, no permission), the user sees a clear error message — the project is not corrupted
+  3. If the Jira epic cannot be fetched (wrong URL, auth failure, no permission), the user sees this as a clear error message — the project is not corrupted
 **Plans**: TBD
 
 Plans:
@@ -152,7 +154,7 @@ Phases 6 and 7 are parallelizable after Phase 4 completes.
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/3 | Complete    | 2026-02-19 |
 | 2. Edition and Department Navigation | 0/3 | Complete    | 2026-02-19 |
-| 3. Enhanced Editor and Unified Comments | 0/? | Not started | - |
+| 3. Enhanced Editor and Unified Comments | 0/3 | Not started | - |
 | 4. Two-Step Approval Workflow | 0/? | Not started | - |
 | 5. SSO Authentication | 0/? | Not started | - |
 | 6. Jira Integration | 0/? | Not started | - |
