@@ -16,43 +16,81 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  posts             Post[]
-  comments          Comment[]
-  reviewAssignments ReviewAssignment[]
-  activityEvents    ActivityEvent[]
+  departments          Department[]         @relation("DepartmentPM")
+  ownedProjects        Project[]            @relation("ProjectOwner")
+  comments             Comment[]            @relation("CommentAuthor")
+  reviewAssignments    ReviewAssignment[]
+  activityEvents       ActivityEvent[]
+  approvalSteps        ApprovalStep[]       @relation("ApprovalStepUser")
+  inlineComments       InlineComment[]      @relation("InlineCommentAuthor")
+  inlineCommentReplies InlineCommentReply[] @relation("InlineCommentReplyAuthor")
 }
 
-model Post {
-  id               String   @id @default(cuid())
-  title            String
-  summary          String   @default("")
-  category         String   @default("general")
-  tags             String   @default("") // comma-separated
-  status           String   @default("draft") // draft | in_review | approved | scheduled | published | archived
+model Edition {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  status      String   @default("draft") // draft | in_progress | review | published
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  departments    Department[]
+  activityEvents ActivityEvent[]
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  editionId String
+  edition   Edition @relation(fields: [editionId], references: [id], onDelete: Cascade)
+
+  pmId String?
+  pm   User?   @relation("DepartmentPM", fields: [pmId], references: [id])
+
+  projects       Project[]
+  activityEvents ActivityEvent[]
+}
+
+model Project {
+  id                String    @id @default(cuid())
+  title             String
+  roughNotes        String    @default("")
+  summary           String    @default("")
+  status            String    @default("draft") // draft | waiting_for_info | pm_review | editor_review | approved | published
   targetPublishDate DateTime?
-  templateId       String?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
 
   ownerId String
-  owner   User   @relation(fields: [ownerId], references: [id])
+  owner   User   @relation("ProjectOwner", fields: [ownerId], references: [id])
 
-  sections          PostSection[]
+  sections          ProjectSection[]
   comments          Comment[]
   reviewAssignments ReviewAssignment[]
   activityEvents    ActivityEvent[]
   revisions         Revision[]
+  approvalSteps     ApprovalStep[]
+  inlineComments    InlineComment[]
 }
 
-model PostSection {
-  id        String @id @default(cuid())
-  postId    String
-  heading   String
-  content   String @default("")
-  sortOrder Int    @default(0)
+model ProjectSection {
+  id          String @id @default(cuid())
+  projectId   String
+  sectionType String @default("custom") // title | short_summary_intro | whats_new | impact | team_member_quotes | team_members | custom
+  heading     String
+  content     String @default("")
+  sortOrder   Int    @default(0)
 
-  post     Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
-  comments Comment[] @relation("SectionComments")
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  comments       Comment[]       @relation("SectionComments")
+  inlineComments InlineComment[]
 }
 
 model Comment {
@@ -60,30 +98,30 @@ model Comment {
   content   String
   createdAt DateTime @default(now())
 
-  postId    String
-  post      Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
-  authorId  String
-  author    User   @relation(fields: [authorId], references: [id])
+  authorId String
+  author   User   @relation("CommentAuthor", fields: [authorId], references: [id])
 
   sectionId String?
-  section   PostSection? @relation("SectionComments", fields: [sectionId], references: [id], onDelete: SetNull)
+  section   ProjectSection? @relation("SectionComments", fields: [sectionId], references: [id], onDelete: SetNull)
 }
 
 model ReviewAssignment {
-  id         String   @id @default(cuid())
-  status     String   @default("pending") // pending | approved | changes_requested
+  id         String    @id @default(cuid())
+  status     String    @default("pending") // pending | approved | changes_requested
   comment    String?
-  assignedAt DateTime @default(now())
+  assignedAt DateTime  @default(now())
   decidedAt  DateTime?
 
-  postId     String
-  post       Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   reviewerId String
-  reviewer   User @relation(fields: [reviewerId], references: [id])
+  reviewer   User   @relation(fields: [reviewerId], references: [id])
 
-  @@unique([postId, reviewerId])
+  @@unique([projectId, reviewerId])
 }
 
 model ActivityEvent {
@@ -92,8 +130,14 @@ model ActivityEvent {
   details   String   @default("")
   createdAt DateTime @default(now())
 
-  postId String
-  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  projectId    String?
+  project      Project?    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  editionId    String?
+  edition      Edition?    @relation(fields: [editionId], references: [id], onDelete: Cascade)
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
 
   userId String
   user   User @relation(fields: [userId], references: [id])
@@ -101,19 +145,67 @@ model ActivityEvent {
 
 model Revision {
   id        String   @id @default(cuid())
-  snapshot  String   // JSON blob of post + sections at save time
+  snapshot  String   // JSON blob of project + sections at save time
   createdAt DateTime @default(now())
 
-  postId String
-  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ApprovalStep {
+  id        String    @id @default(cuid())
+  stepType  String    // "pm_accuracy" | "editor_final"
+  status    String    @default("pending") // "pending" | "approved" | "rejected"
+  comment   String?
+  createdAt DateTime  @default(now())
+  decidedAt DateTime?
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation("ApprovalStepUser", fields: [userId], references: [id])
+}
+
+model InlineComment {
+  id         String   @id @default(cuid())
+  content    String
+  anchorText String   @default("")
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  sectionId String?
+  section   ProjectSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+
+  authorId String
+  author   User   @relation("InlineCommentAuthor", fields: [authorId], references: [id])
+
+  replies InlineCommentReply[]
+}
+
+model InlineCommentReply {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  inlineCommentId String
+  inlineComment   InlineComment @relation(fields: [inlineCommentId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation("InlineCommentReplyAuthor", fields: [authorId], references: [id])
 }
 
 model Template {
-  id          String @id @default(cuid())
+  id          String   @id @default(cuid())
   name        String
-  description String @default("")
-  category    String @default("general")
-  sections    String // JSON array of { heading, placeholder }
+  description String   @default("")
+  category    String   @default("general")
+  sections    String   // JSON array of { heading, placeholder }
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
