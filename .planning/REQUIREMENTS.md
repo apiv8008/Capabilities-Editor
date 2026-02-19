@@ -9,8 +9,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authorization
 
-- [ ] **AUTH-01**: Server actions enforce ownership checks before mutating data
-- [ ] **AUTH-02**: Role-based access control scopes visibility (PMs see their department, editors see all)
+- [x] **AUTH-01**: Server actions enforce ownership checks before mutating data
+- [x] **AUTH-02**: Role-based access control scopes visibility (PMs see their department, editors see all)
 
 ### Authentication
 
@@ -110,8 +110,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 0 | Pending |
-| AUTH-02 | Phase 0 | Pending |
+| AUTH-01 | Phase 0 | Complete |
+| AUTH-02 | Phase 0 | Complete |
 | SSO-01 | Phase 2 | Pending |
 | SSO-02 | Phase 2 | Pending |
 | SSO-03 | Phase 2 | Pending |

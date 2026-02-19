@@ -9,29 +9,30 @@ See: .planning/PROJECT.md (updated 2026-02-19)
 
 ## Current Position
 
-Phase: 0 of 8 (Authorization Hardening)
-Plan: 0 of ? in current phase
-Status: Ready to plan
-Last activity: 2026-02-19 — Roadmap created, ready to begin Phase 0
+**Phase:** 0 of 8 (Authorization Hardening)
+**Current Plan:** 2
+**Total Plans in Phase:** 2
+**Status:** Ready to execute
+**Last activity:** 2026-02-19
 
 Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 4min
+- Total execution time: 4min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| Phase 00 P01 | 1 | 4min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: —
-- Trend: —
+- Last 5 plans: 4min
+- Trend: N/A (first plan)
 
 *Updated after each plan completion*
 
@@ -48,6 +49,9 @@ Recent decisions affecting current work:
 - SSO hard cutover — password auth removed in same release, not separately
 - Inline comment anchors use text snapshots (anchorText + anchorOffset) — avoids real-time infrastructure
 - Jira import is explicit point-in-time snapshot — no live sync, user-triggered with timestamp
+- [Phase 00]: Auth errors use plain Error; authorization errors use AuthorizationError (distinct error classes)
+- [Phase 00]: Authorization guards are pure synchronous functions (no Prisma, no async) for testability
+- [Phase 00]: Role field stays String (not Prisma enum) for SQLite compatibility
 
 ### Pending Todos
 
@@ -62,6 +66,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-19
-Stopped at: Roadmap created — Phase 0 ready to plan
-Resume file: None
+**Last session:** 2026-02-19
+**Stopped at:** Completed 00-01-PLAN.md (Authorization Foundation)
+**Resume file:** None
