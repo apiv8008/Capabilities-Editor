@@ -62,10 +62,12 @@ Plans:
   2. A PM who logs in sees only their assigned department — not other departments' projects
   3. Each project card shows a status indicator communicating who needs to act next (e.g., "Waiting for PM", "Needs editor review", "Approved") without any manual status-setting
   4. The board view for an edition gives an at-a-glance picture of every project across all departments — which are blocked, which are ready, which are done
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- (none yet — derived during plan-phase)
+- [ ] 02-01-PLAN.md — Shared foundation: ACTION_HINTS constant, /api/editions route, ProjectCard, EditionSwitcher, CreateEditionForm, role-based landing redirect
+- [ ] 02-02-PLAN.md — Edition board page with kanban view (department columns) and grouped list view toggle
+- [ ] 02-03-PLAN.md — PM dashboard with action items section and department-grouped project list
 
 ### Phase 3: Enhanced Editor and Unified Comments
 **Goal**: The editor uses Tiptap rich text; inline (Google Docs-style) text-anchored comments work alongside existing section comments; comments can be resolved; projects can start as freeform drafts
@@ -141,7 +143,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7
+Phases execute in numeric order: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 SSO (Phase 5) is independent of feature phases and can run anytime before user onboarding.
 Phases 6 and 7 are parallelizable after Phase 4 completes.
 
@@ -149,7 +151,7 @@ Phases 6 and 7 are parallelizable after Phase 4 completes.
 |-------|----------------|--------|-----------|
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/3 | Complete    | 2026-02-19 |
-| 2. Edition and Department Navigation | 0/? | Not started | - |
+| 2. Edition and Department Navigation | 0/3 | Not started | - |
 | 3. Enhanced Editor and Unified Comments | 0/? | Not started | - |
 | 4. Two-Step Approval Workflow | 0/? | Not started | - |
 | 5. SSO Authentication | 0/? | Not started | - |
