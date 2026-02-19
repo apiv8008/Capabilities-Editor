@@ -4,29 +4,29 @@ import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/auth';
 import { requireOwnershipOrEditor } from '@/lib/authorization';
-import { reviewerAssignedMessage, postApprovedMessage } from '@/lib/slack';
+import { reviewerAssignedMessage, projectApprovedMessage } from '@/lib/slack';
 
-export async function assignReviewer(postId: string, reviewerId: string) {
+export async function assignReviewer(projectId: string, reviewerId: string) {
   const user = await requireAuth();
 
-  const [reviewer, post] = await Promise.all([
+  const [reviewer, project] = await Promise.all([
     prisma.user.findUnique({ where: { id: reviewerId } }),
-    prisma.post.findUnique({ where: { id: postId }, select: { id: true, title: true, ownerId: true } }),
+    prisma.project.findUnique({ where: { id: projectId }, select: { id: true, title: true, ownerId: true } }),
   ]);
 
-  if (!reviewer || !post) throw new Error('Not found');
+  if (!reviewer || !project) throw new Error('Not found');
 
-  requireOwnershipOrEditor(user.id, post.ownerId, user.role);
+  requireOwnershipOrEditor(user.id, project.ownerId, user.role);
 
   await prisma.$transaction([
     prisma.reviewAssignment.upsert({
-      where: { postId_reviewerId: { postId, reviewerId } },
-      create: { postId, reviewerId },
+      where: { projectId_reviewerId: { projectId, reviewerId } },
+      create: { projectId, reviewerId },
       update: { status: 'pending', comment: null, decidedAt: null },
     }),
     prisma.activityEvent.create({
       data: {
-        postId,
+        projectId,
         userId: user.id,
         action: 'reviewer_assigned',
         details: `${reviewer.name} assigned as reviewer`,
@@ -34,34 +34,34 @@ export async function assignReviewer(postId: string, reviewerId: string) {
     }),
   ]);
 
-  reviewerAssignedMessage(post.title, postId, reviewer.name, user.name);
-  revalidatePath(`/posts/${postId}`);
+  reviewerAssignedMessage(project.title, projectId, reviewer.name, user.name);
+  revalidatePath(`/projects/${projectId}`);
 }
 
-export async function removeReviewer(postId: string, reviewerId: string) {
+export async function removeReviewer(projectId: string, reviewerId: string) {
   const user = await requireAuth();
 
-  const post = await prisma.post.findUnique({
-    where: { id: postId },
+  const project = await prisma.project.findUnique({
+    where: { id: projectId },
     select: { ownerId: true },
   });
-  if (!post) throw new Error('Post not found');
+  if (!project) throw new Error('Project not found');
 
-  requireOwnershipOrEditor(user.id, post.ownerId, user.role);
+  requireOwnershipOrEditor(user.id, project.ownerId, user.role);
 
   await prisma.reviewAssignment.delete({
-    where: { postId_reviewerId: { postId, reviewerId } },
+    where: { projectId_reviewerId: { projectId, reviewerId } },
   });
-  revalidatePath(`/posts/${postId}`);
+  revalidatePath(`/projects/${projectId}`);
 }
 
-export async function submitReview(postId: string, status: 'approved' | 'changes_requested', comment?: string) {
+export async function submitReview(projectId: string, status: 'approved' | 'changes_requested', comment?: string) {
   const user = await requireAuth();
 
   const assignment = await prisma.reviewAssignment.findUnique({
-    where: { postId_reviewerId: { postId, reviewerId: user.id } },
+    where: { projectId_reviewerId: { projectId, reviewerId: user.id } },
   });
-  if (!assignment) throw new Error('You are not a reviewer for this post');
+  if (!assignment) throw new Error('You are not a reviewer for this project');
 
   await prisma.$transaction([
     prisma.reviewAssignment.update({
@@ -70,7 +70,7 @@ export async function submitReview(postId: string, status: 'approved' | 'changes
     }),
     prisma.activityEvent.create({
       data: {
-        postId,
+        projectId,
         userId: user.id,
         action: status === 'approved' ? 'approved' : 'changes_requested',
         details: status === 'approved'
@@ -83,13 +83,13 @@ export async function submitReview(postId: string, status: 'approved' | 'changes
   // If changes requested, move back to draft
   if (status === 'changes_requested') {
     await prisma.$transaction([
-      prisma.post.update({
-        where: { id: postId },
+      prisma.project.update({
+        where: { id: projectId },
         data: { status: 'draft' },
       }),
       prisma.activityEvent.create({
         data: {
-          postId,
+          projectId,
           userId: user.id,
           action: 'status_changed',
           details: 'Status changed to Draft (changes requested)',
@@ -101,16 +101,16 @@ export async function submitReview(postId: string, status: 'approved' | 'changes
   // Check if all reviewers approved
   if (status === 'approved') {
     const allAssignments = await prisma.reviewAssignment.findMany({
-      where: { postId },
+      where: { projectId },
     });
     const allApproved = allAssignments.every((a) => a.status === 'approved');
     if (allApproved) {
-      const post = await prisma.post.findUnique({ where: { id: postId } });
-      if (post) {
-        postApprovedMessage(post.title, postId);
+      const project = await prisma.project.findUnique({ where: { id: projectId } });
+      if (project) {
+        projectApprovedMessage(project.title, projectId);
       }
     }
   }
 
-  revalidatePath(`/posts/${postId}`);
+  revalidatePath(`/projects/${projectId}`);
 }

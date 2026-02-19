@@ -6,24 +6,24 @@ import { requireAuth } from '@/lib/auth';
 import { requireOwnershipOrEditor } from '@/lib/authorization';
 import { commentAddedMessage } from '@/lib/slack';
 
-export async function addComment(postId: string, content: string, sectionId?: string) {
+export async function addComment(projectId: string, content: string, sectionId?: string) {
   const user = await requireAuth();
 
-  const post = await prisma.post.findUnique({ where: { id: postId } });
-  if (!post) throw new Error('Post not found');
+  const project = await prisma.project.findUnique({ where: { id: projectId } });
+  if (!project) throw new Error('Project not found');
 
   await prisma.$transaction([
     prisma.comment.create({
       data: {
         content,
-        postId,
+        projectId,
         authorId: user.id,
         ...(sectionId && { sectionId }),
       },
     }),
     prisma.activityEvent.create({
       data: {
-        postId,
+        projectId,
         userId: user.id,
         action: 'comment_added',
         details: `Comment: "${content.slice(0, 100)}"`,
@@ -31,12 +31,12 @@ export async function addComment(postId: string, content: string, sectionId?: st
     }),
   ]);
 
-  // Notify via Slack if post is in review
-  if (post.status === 'in_review') {
-    commentAddedMessage(post.title, postId, user.name, content);
+  // Notify via Slack if project is in review
+  if (project.status === 'pm_review' || project.status === 'editor_review') {
+    commentAddedMessage(project.title, projectId, user.name, content);
   }
 
-  revalidatePath(`/posts/${postId}`);
+  revalidatePath(`/projects/${projectId}`);
 }
 
 export async function deleteComment(commentId: string) {
@@ -44,12 +44,12 @@ export async function deleteComment(commentId: string) {
 
   const comment = await prisma.comment.findUnique({
     where: { id: commentId },
-    select: { authorId: true, postId: true },
+    select: { authorId: true, projectId: true },
   });
   if (!comment) throw new Error('Comment not found');
 
   requireOwnershipOrEditor(user.id, comment.authorId, user.role);
 
   await prisma.comment.delete({ where: { id: commentId } });
-  revalidatePath(`/posts/${comment.postId}`);
+  revalidatePath(`/projects/${comment.projectId}`);
 }
