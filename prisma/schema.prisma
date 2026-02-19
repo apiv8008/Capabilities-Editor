@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  role      String   @default("pm") // pm | editor
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posts             Post[]
+  comments          Comment[]
+  reviewAssignments ReviewAssignment[]
+  activityEvents    ActivityEvent[]
+}
+
+model Post {
+  id               String   @id @default(cuid())
+  title            String
+  summary          String   @default("")
+  category         String   @default("general")
+  tags             String   @default("") // comma-separated
+  status           String   @default("draft") // draft | in_review | approved | scheduled | published | archived
+  targetPublishDate DateTime?
+  templateId       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  sections          PostSection[]
+  comments          Comment[]
+  reviewAssignments ReviewAssignment[]
+  activityEvents    ActivityEvent[]
+  revisions         Revision[]
+}
+
+model PostSection {
+  id        String @id @default(cuid())
+  postId    String
+  heading   String
+  content   String @default("")
+  sortOrder Int    @default(0)
+
+  post     Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comments Comment[] @relation("SectionComments")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  postId    String
+  post      Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  authorId  String
+  author    User   @relation(fields: [authorId], references: [id])
+
+  sectionId String?
+  section   PostSection? @relation("SectionComments", fields: [sectionId], references: [id], onDelete: SetNull)
+}
+
+model ReviewAssignment {
+  id         String   @id @default(cuid())
+  status     String   @default("pending") // pending | approved | changes_requested
+  comment    String?
+  assignedAt DateTime @default(now())
+  decidedAt  DateTime?
+
+  postId     String
+  post       Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  reviewerId String
+  reviewer   User @relation(fields: [reviewerId], references: [id])
+
+  @@unique([postId, reviewerId])
+}
+
+model ActivityEvent {
+  id        String   @id @default(cuid())
+  action    String   // created | status_changed | comment_added | reviewer_assigned | approved | changes_requested | saved
+  details   String   @default("")
+  createdAt DateTime @default(now())
+
+  postId String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User @relation(fields: [userId], references: [id])
+}
+
+model Revision {
+  id        String   @id @default(cuid())
+  snapshot  String   // JSON blob of post + sections at save time
+  createdAt DateTime @default(now())
+
+  postId String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model Template {
+  id          String @id @default(cuid())
+  name        String
+  description String @default("")
+  category    String @default("general")
+  sections    String // JSON array of { heading, placeholder }
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
