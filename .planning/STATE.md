@@ -5,24 +5,24 @@
 See: .planning/PROJECT.md (updated 2026-02-19)
 
 **Core value:** Every project draft has a clear status — who owns the next action, what's missing, and what's approved — so nothing falls through the cracks between editor and PMs.
-**Current focus:** Phase 2 — Edition and Department Navigation
+**Current focus:** Phase 3 — Enhanced Editor and Unified Comments
 
 ## Current Position
 
-**Phase:** 2 of 8 (Edition and Department Navigation)
-**Current Plan:** Not started
+**Phase:** 3 of 8 (Enhanced Editor and Unified Comments)
+**Current Plan:** 3 of 3
 **Total Plans in Phase:** 3
-**Status:** Ready to plan
-**Last activity:** 2026-02-19
+**Status:** Executing
+**Last activity:** 2026-02-20
 
-Progress: [###░░░░░░░] 25%
+Progress: [####░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 4min
-- Total execution time: 17min
+- Total execution time: 19min
 
 **By Phase:**
 
@@ -36,12 +36,13 @@ Progress: [###░░░░░░░] 25%
 | Phase 02 P01 | 4min | 2 tasks | 7 files |
 
 **Recent Trend:**
-- Last 5 plans: 5min, 4min, 3min, 9min, 4min
+- Last 5 plans: 4min, 3min, 9min, 4min, 2min
 - Trend: Stable (~4min)
 
 *Updated after each plan completion*
 | Phase 02 P02 | 3min | 2 tasks | 4 files |
 | Phase 02 P03 | 3min | 1 tasks | 1 files |
+| Phase 03 P02 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Status counts computed server-side in page component, passed to child components to avoid recomputation
 - [Phase 02]: Action items use status-based conditions only for Phase 2; comment-based deferred to Phase 3
 - [Phase 02]: PM dashboard urgency sort: waiting_for_info > pm_review > draft, then updatedAt desc
+- [Phase 03]: Author-only resolve: only the comment author can resolve an inline comment
+- [Phase 03]: Anyone reopen: any authenticated user can reopen a resolved inline comment
+- [Phase 03]: Inline comments data prepared as variable in project page, not passed to components yet (Plan 03 will wire UnifiedCommentPanel)
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-19T23:22:03.258Z
-**Stopped at:** Completed 02-03-PLAN.md
+**Last session:** 2026-02-20T00:02:07Z
+**Stopped at:** Completed 03-02-PLAN.md
 **Resume file:** None
