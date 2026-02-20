@@ -33,6 +33,17 @@ export default async function ProjectPage({ params }: { params: { id: string } }
         orderBy: { createdAt: 'desc' },
         take: 10,
       },
+      inlineComments: {
+        include: {
+          author: true,
+          section: true,
+          replies: {
+            include: { author: true },
+            orderBy: { createdAt: 'asc' },
+          },
+        },
+        orderBy: { createdAt: 'asc' },
+      },
     },
   });
 
@@ -47,6 +58,25 @@ export default async function ProjectPage({ params }: { params: { id: string } }
   const canEdit = isOwner || isEditor || isDepartmentPM;
 
   const myReview = project.reviewAssignments.find((r) => r.reviewerId === currentUser.id);
+
+  // Inline comments mapped to serializable format
+  // TODO: Plan 03 will pass inlineComments to UnifiedCommentPanel
+  const inlineComments = project.inlineComments.map((ic) => ({
+    id: ic.id,
+    content: ic.content,
+    anchorText: ic.anchorText,
+    resolved: ic.resolved,
+    createdAt: ic.createdAt.toISOString(),
+    sectionId: ic.sectionId,
+    sectionHeading: ic.section?.heading || null,
+    author: { id: ic.author.id, name: ic.author.name },
+    replies: ic.replies.map((r) => ({
+      id: r.id,
+      content: r.content,
+      createdAt: r.createdAt.toISOString(),
+      author: { id: r.author.id, name: r.author.name },
+    })),
+  }));
 
   return (
     <div className="flex h-screen overflow-hidden">
