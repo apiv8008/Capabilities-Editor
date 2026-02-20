@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-19)
 **Phase:** 3 of 8 (Enhanced Editor and Unified Comments)
 **Current Plan:** 3 of 3
 **Total Plans in Phase:** 3
-**Status:** Executing
+**Status:** Phase complete — ready for verification
 **Last activity:** 2026-02-20
 
 Progress: [####░░░░░░] 33%
@@ -43,6 +43,7 @@ Progress: [####░░░░░░] 33%
 | Phase 02 P02 | 3min | 2 tasks | 4 files |
 | Phase 02 P03 | 3min | 1 tasks | 1 files |
 | Phase 03 P02 | 2min | 2 tasks | 2 files |
+| Phase 03 P01 | 4min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [Phase 03]: Author-only resolve: only the comment author can resolve an inline comment
 - [Phase 03]: Anyone reopen: any authenticated user can reopen a resolved inline comment
 - [Phase 03]: Inline comments data prepared as variable in project page, not passed to components yet (Plan 03 will wire UnifiedCommentPanel)
+- [Phase 03]: TableKit named export used instead of default Table import (Tiptap v3 API change)
+- [Phase 03]: Ref-based onSave and sectionId to avoid stale closure bugs in editor callbacks
+- [Phase 03]: Comment mark uses resolved attribute for CSS state toggle rather than removing/re-adding marks
 
 ### Pending Todos
 
@@ -99,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-**Last session:** 2026-02-20T00:02:07Z
-**Stopped at:** Completed 03-02-PLAN.md
+**Last session:** 2026-02-20T00:06:03.119Z
+**Stopped at:** Completed 03-01-PLAN.md
 **Resume file:** None

@@ -154,7 +154,7 @@ Phases 6 and 7 are parallelizable after Phase 4 completes.
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/3 | Complete    | 2026-02-19 |
 | 2. Edition and Department Navigation | 0/3 | Complete    | 2026-02-19 |
-| 3. Enhanced Editor and Unified Comments | 0/3 | Not started | - |
+| 3. Enhanced Editor and Unified Comments | 2/3 | In Progress|  |
 | 4. Two-Step Approval Workflow | 0/? | Not started | - |
 | 5. SSO Authentication | 0/? | Not started | - |
 | 6. Jira Integration | 0/? | Not started | - |
