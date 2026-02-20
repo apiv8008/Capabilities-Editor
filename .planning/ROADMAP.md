@@ -13,7 +13,7 @@ This roadmap evolves an existing Next.js 14 content editor into a multi-user new
 - [x] **Phase 0: Authorization Hardening** - Enforce ownership and role checks in all server actions before real users arrive (completed 2026-02-19)
 - [x] **Phase 1: Data Model Foundation** - Build the Edition > Department > Project schema that every feature depends on (completed 2026-02-19)
 - [x] **Phase 2: Edition and Department Navigation** - Edition workspace, department board, project cards, newsletter-specific status labels (completed 2026-02-19)
-- [ ] **Phase 3: Enhanced Editor and Unified Comments** - Tiptap rich text, inline (Google Docs-style) comments, comment resolution, freeform draft start
+- [x] **Phase 3: Enhanced Editor and Unified Comments** - Tiptap rich text, inline (Google Docs-style) comments, comment resolution, freeform draft start (completed 2026-02-20)
 - [ ] **Phase 4: Two-Step Approval Workflow** - PM accuracy confirmation, editor final approval, info requests, edit lock
 - [ ] **Phase 5: SSO Authentication** - Replace password gate with Azure AD / Okta; auto-provision users by email (deferred — not needed until real user onboarding)
 - [ ] **Phase 6: Jira Integration** - Paste Jira epic link to auto-populate project fields (point-in-time import)
@@ -154,7 +154,7 @@ Phases 6 and 7 are parallelizable after Phase 4 completes.
 | 0. Authorization Hardening | 0/2 | Complete    | 2026-02-19 |
 | 1. Data Model Foundation | 0/3 | Complete    | 2026-02-19 |
 | 2. Edition and Department Navigation | 0/3 | Complete    | 2026-02-19 |
-| 3. Enhanced Editor and Unified Comments | 2/3 | In Progress|  |
+| 3. Enhanced Editor and Unified Comments | 3/3 | Complete | 2026-02-20 |
 | 4. Two-Step Approval Workflow | 0/? | Not started | - |
 | 5. SSO Authentication | 0/? | Not started | - |
 | 6. Jira Integration | 0/? | Not started | - |

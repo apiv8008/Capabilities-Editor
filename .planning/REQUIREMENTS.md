@@ -44,7 +44,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **CMNT-01**: User can highlight text in the editor and leave an inline comment (Google Docs-style)
 - [x] **CMNT-02**: Comments support threaded replies
 - [x] **CMNT-03**: Comments can be resolved/dismissed to prevent stale feedback pile-up
-- [ ] **CMNT-04**: Existing section-scoped comments continue to work alongside inline comments
+- [x] **CMNT-04**: Existing section-scoped comments continue to work alongside inline comments
 
 ### Info Requests
 
@@ -130,7 +130,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CMNT-01 | Phase 4 | Complete |
 | CMNT-02 | Phase 4 | Complete |
 | CMNT-03 | Phase 4 | Complete |
-| CMNT-04 | Phase 4 | Pending |
+| CMNT-04 | Phase 3 | Complete |
 | INFO-01 | Phase 5 | Pending |
 | INFO-02 | Phase 5 | Pending |
 | INFO-03 | Phase 5 | Pending |
