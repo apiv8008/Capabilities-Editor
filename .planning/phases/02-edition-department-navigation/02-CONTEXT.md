@@ -28,7 +28,7 @@ Organize the app around newsletter editions. Editors get a bird's-eye kanban boa
 ### PM landing experience
 - PM sees a focused dashboard, not the edition board
 - Top section: action items (projects needing PM attention)
-- Action items triggered by: status-based conditions (draft = PM needs to write, waiting_for_info = PM needs to respond) AND projects with unresolved comments directed at the PM
+- Action items triggered by: status-based conditions (draft = PM needs to write, waiting_for_info = PM needs to respond). Comment-based action items (unresolved comments directed at PM) deferred to Phase 3 — Comment model lacks resolved field, InlineComment with resolved arrives in Phase 3.
 - Below action items: full project list for their department(s)
 - Strictly their department(s) — PMs see zero information about other departments
 - If a PM is assigned to multiple departments (across different editions), show all their departments grouped by edition
