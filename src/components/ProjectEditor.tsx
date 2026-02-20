@@ -21,7 +21,7 @@ export interface InlineCommentData {
   anchorText: string;
   resolved: boolean;
   createdAt: string;
-  sectionId: string;
+  sectionId: string | null;
   sectionHeading: string | null;
   author: { id: string; name: string };
   replies: {

@@ -5,7 +5,7 @@ import { ProjectEditor } from '@/components/ProjectEditor';
 import { StatusWidget } from '@/components/StatusWidget';
 import { ReviewWidget } from '@/components/ReviewWidget';
 import { MetadataWidget } from '@/components/MetadataWidget';
-import { CommentSection } from '@/components/CommentSection';
+import { UnifiedCommentPanel } from '@/components/comments/UnifiedCommentPanel';
 import { ActivityWidget } from '@/components/ActivityWidget';
 import { ProjectActions } from '@/components/ProjectActions';
 
@@ -60,7 +60,6 @@ export default async function ProjectPage({ params }: { params: { id: string } }
   const myReview = project.reviewAssignments.find((r) => r.reviewerId === currentUser.id);
 
   // Inline comments mapped to serializable format
-  // TODO: Plan 03 will pass inlineComments to UnifiedCommentPanel
   const inlineComments = project.inlineComments.map((ic) => ({
     id: ic.id,
     content: ic.content,
@@ -76,6 +75,15 @@ export default async function ProjectPage({ params }: { params: { id: string } }
       createdAt: r.createdAt.toISOString(),
       author: { id: r.author.id, name: r.author.name },
     })),
+  }));
+
+  // Section-level comments mapped to serializable format
+  const sectionComments = project.comments.map((c) => ({
+    id: c.id,
+    content: c.content,
+    createdAt: c.createdAt.toISOString(),
+    author: { id: c.author.id, name: c.author.name },
+    sectionHeading: c.section?.heading || null,
   }));
 
   return (
@@ -111,23 +119,9 @@ export default async function ProjectPage({ params }: { params: { id: string } }
               sortOrder: s.sortOrder,
             }))}
             canEdit={canEdit}
+            currentUserId={currentUser.id}
+            inlineComments={inlineComments}
           />
-
-          {/* Comments */}
-          <div className="mt-8 border-t border-gray-200 pt-8">
-            <CommentSection
-              projectId={project.id}
-              comments={project.comments.map((c) => ({
-                id: c.id,
-                content: c.content,
-                createdAt: c.createdAt.toISOString(),
-                author: { id: c.author.id, name: c.author.name },
-                sectionHeading: c.section?.heading || null,
-              }))}
-              sections={project.sections.map((s) => ({ id: s.id, heading: s.heading }))}
-              currentUserId={currentUser.id}
-            />
-          </div>
         </div>
       </div>
 
@@ -171,6 +165,14 @@ export default async function ProjectPage({ params }: { params: { id: string } }
             departmentName={project.department.name}
             editionName={project.department.edition.name}
             canEdit={canEdit}
+          />
+
+          <UnifiedCommentPanel
+            projectId={project.id}
+            sectionComments={sectionComments}
+            inlineComments={inlineComments}
+            sections={project.sections.map((s) => ({ id: s.id, heading: s.heading }))}
+            currentUserId={currentUser.id}
           />
 
           <ActivityWidget
