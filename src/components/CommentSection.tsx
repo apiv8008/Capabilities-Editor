@@ -40,36 +40,36 @@ export function CommentSection({ projectId, comments, sections, currentUserId }:
 
   return (
     <div>
-      <h2 className="text-sm font-semibold text-gray-900 mb-4">
+      <h2 className="text-sm font-semibold text-stone-900 mb-4">
         Comments ({comments.length})
       </h2>
 
       {comments.length === 0 ? (
-        <p className="text-sm text-gray-400 mb-4">No comments yet. Be the first to comment.</p>
+        <p className="text-sm text-stone-400 mb-4">No comments yet. Be the first to comment.</p>
       ) : (
         <div className="space-y-3 mb-6">
           {comments.map((comment) => (
             <div key={comment.id} className="flex gap-3">
-              <div className="w-7 h-7 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
+              <div className="w-7 h-7 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
                 {comment.author.name.charAt(0)}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-gray-900">{comment.author.name}</span>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs font-medium text-stone-900">{comment.author.name}</span>
+                  <span className="text-xs text-stone-400">
                     {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
                   </span>
                   {comment.sectionHeading && (
-                    <span className="badge bg-gray-100 text-gray-500 text-[10px]">
+                    <span className="badge bg-stone-100 text-stone-500 text-[10px]">
                       {comment.sectionHeading}
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-gray-700 mt-0.5 whitespace-pre-wrap">{comment.content}</p>
+                <p className="text-sm text-stone-700 mt-0.5 whitespace-pre-wrap">{comment.content}</p>
                 {comment.author.id === currentUserId && (
                   <button
                     onClick={() => handleDelete(comment.id)}
-                    className="text-xs text-gray-400 hover:text-red-500 mt-1"
+                    className="text-xs text-stone-400 hover:text-red-500 mt-1"
                   >
                     Delete
                   </button>

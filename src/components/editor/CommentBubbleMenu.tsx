@@ -16,8 +16,9 @@ export function CommentBubbleMenu({ editor, onAddComment }: CommentBubbleMenuPro
         const { from, to } = ed.state.selection;
         return from !== to;
       }}
+      tippyOptions={{ zIndex: 50, placement: 'bottom', appendTo: () => document.body }}
     >
-      <div className="bg-white rounded-lg shadow-lg border border-gray-200 px-1 py-1">
+      <div className="bg-white rounded-lg shadow-lg border border-stone-200 px-1 py-1">
         <button
           type="button"
           onClick={onAddComment}

@@ -48,7 +48,7 @@ export function CreateEditionForm() {
 
       <div>
         <label htmlFor="edition-description" className="label">
-          Description <span className="text-gray-400 font-normal">(optional)</span>
+          Description <span className="text-stone-400 font-normal">(optional)</span>
         </label>
         <textarea
           id="edition-description"

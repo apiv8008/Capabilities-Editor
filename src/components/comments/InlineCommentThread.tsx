@@ -57,8 +57,8 @@ export function InlineCommentThread({
   // Collapsed resolved state
   if (comment.resolved) {
     return (
-      <div className="flex items-center gap-2 py-2 px-3 bg-gray-50 rounded-lg text-xs text-gray-500">
-        <div className="w-5 h-5 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] font-medium flex-shrink-0">
+      <div className="flex items-center gap-2 py-2 px-3 bg-stone-50 rounded-lg text-xs text-stone-500">
+        <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-500 flex items-center justify-center text-[10px] font-medium flex-shrink-0">
           {comment.author.name.charAt(0)}
         </div>
         <span className="flex-1 truncate">
@@ -86,8 +86,8 @@ export function InlineCommentThread({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-900">{comment.author.name}</span>
-            <span className="text-[10px] text-gray-400">
+            <span className="text-xs font-medium text-stone-900">{comment.author.name}</span>
+            <span className="text-[10px] text-stone-400">
               {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
             </span>
           </div>
@@ -101,7 +101,7 @@ export function InlineCommentThread({
             &ldquo;{comment.anchorText.slice(0, 60)}{comment.anchorText.length > 60 ? '...' : ''}&rdquo;
           </button>
 
-          <p className="text-sm text-gray-700 mt-1 whitespace-pre-wrap">{comment.content}</p>
+          <p className="text-sm text-stone-700 mt-1 whitespace-pre-wrap">{comment.content}</p>
 
           {/* Resolve button (author only) */}
           {isAuthor && (
@@ -119,20 +119,20 @@ export function InlineCommentThread({
 
       {/* Replies */}
       {comment.replies.length > 0 && (
-        <div className="ml-8 space-y-2 border-l-2 border-gray-100 pl-3">
+        <div className="ml-8 space-y-2 border-l-2 border-stone-100 pl-3">
           {comment.replies.map((reply) => (
             <div key={reply.id} className="flex gap-2">
-              <div className="w-5 h-5 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] font-medium flex-shrink-0 mt-0.5">
+              <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-500 flex items-center justify-center text-[10px] font-medium flex-shrink-0 mt-0.5">
                 {reply.author.name.charAt(0)}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-gray-800">{reply.author.name}</span>
-                  <span className="text-[10px] text-gray-400">
+                  <span className="text-xs font-medium text-stone-800">{reply.author.name}</span>
+                  <span className="text-[10px] text-stone-400">
                     {formatDistanceToNow(new Date(reply.createdAt), { addSuffix: true })}
                   </span>
                 </div>
-                <p className="text-xs text-gray-600 mt-0.5 whitespace-pre-wrap">{reply.content}</p>
+                <p className="text-xs text-stone-600 mt-0.5 whitespace-pre-wrap">{reply.content}</p>
               </div>
             </div>
           ))}

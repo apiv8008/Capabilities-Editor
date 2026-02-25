@@ -52,8 +52,8 @@ export default function NewProjectPage() {
   }
 
   return (
-    <div className="p-8 max-w-2xl">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-6">Create New Project</h1>
+    <div className="p-8 max-w-2xl mx-auto">
+      <h1 className="text-3xl font-semibold tracking-tight text-stone-900 mb-6">Create New Project</h1>
 
       <form onSubmit={handleSubmit}>
         <div className="card p-6 space-y-5">
@@ -72,9 +72,9 @@ export default function NewProjectPage() {
           <div>
             <label className="label">Department</label>
             {loading ? (
-              <p className="text-sm text-gray-400">Loading departments...</p>
+              <p className="text-sm text-stone-400">Loading departments...</p>
             ) : departments.length === 0 ? (
-              <p className="text-sm text-gray-400">No departments available. An editor must create departments first.</p>
+              <p className="text-sm text-stone-400">No departments available. An editor must create departments first.</p>
             ) : (
               <select
                 value={departmentId}
@@ -90,7 +90,7 @@ export default function NewProjectPage() {
                 ))}
               </select>
             )}
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-stone-400 mt-1">
               The project will be created in the selected department with default sections
             </p>
           </div>

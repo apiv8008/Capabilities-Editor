@@ -30,14 +30,14 @@ export function ProjectActions({ projectId, canEdit }: ProjectActionsProps) {
 
   return (
     <div className="card p-4">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+      <h3 className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-3">
         Actions
       </h3>
       <div className="space-y-1.5">
-        <button onClick={handleDuplicate} className="w-full text-left px-3 py-2 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors">
+        <button onClick={handleDuplicate} className="w-full text-left px-3 py-2 rounded-lg text-xs text-stone-700 hover:bg-stone-50 transition-colors">
           Duplicate project
         </button>
-        <button onClick={handleArchive} className="w-full text-left px-3 py-2 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors">
+        <button onClick={handleArchive} className="w-full text-left px-3 py-2 rounded-lg text-xs text-stone-700 hover:bg-stone-50 transition-colors">
           Archive project
         </button>
         {showConfirm ? (

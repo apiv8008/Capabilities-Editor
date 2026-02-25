@@ -28,38 +28,36 @@ export function MetadataWidget({
   }
 
   return (
-    <div className="card p-4">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
-        Metadata
-      </h3>
+    <div className="card p-5">
+      <h3 className="section-label mb-4">Metadata</h3>
 
-      <div className="space-y-3">
+      <div className="space-y-3.5">
         <div>
-          <label className="text-xs text-gray-500 block mb-1">Owner</label>
-          <p className="text-xs font-medium text-gray-900">{ownerName}</p>
+          <label className="text-xs text-stone-500 block mb-1">Owner</label>
+          <p className="text-sm font-medium text-stone-900">{ownerName}</p>
         </div>
 
         <div>
-          <label className="text-xs text-gray-500 block mb-1">Edition</label>
-          <p className="text-xs font-medium text-gray-900">{editionName}</p>
+          <label className="text-xs text-stone-500 block mb-1">Edition</label>
+          <p className="text-sm font-medium text-stone-900">{editionName}</p>
         </div>
 
         <div>
-          <label className="text-xs text-gray-500 block mb-1">Department</label>
-          <p className="text-xs font-medium text-gray-900">{departmentName}</p>
+          <label className="text-xs text-stone-500 block mb-1">Department</label>
+          <p className="text-sm font-medium text-stone-900">{departmentName}</p>
         </div>
 
         <div>
-          <label className="text-xs text-gray-500 block mb-1">Target Publish Date</label>
+          <label className="text-xs text-stone-500 block mb-1">Target Publish Date</label>
           {canEdit ? (
             <input
               type="date"
               value={localDate}
               onChange={(e) => handleDateChange(e.target.value)}
-              className="input text-xs py-1.5"
+              className="input text-sm py-2"
             />
           ) : (
-            <p className="text-xs font-medium text-gray-900">
+            <p className="text-sm font-medium text-stone-900">
               {targetPublishDate || 'Not set'}
             </p>
           )}

@@ -51,18 +51,18 @@ export function EditionListView({ departments }: EditionListViewProps) {
             {/* Section header */}
             <button
               onClick={() => toggleDept(dept.id)}
-              className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 transition-colors rounded-t-xl"
+              className="w-full px-4 py-3 flex items-center justify-between hover:bg-stone-50 transition-colors rounded-t-xl"
             >
               <div className="flex items-center gap-3 text-left">
                 <div>
-                  <span className="font-medium text-sm text-gray-900">
+                  <span className="font-medium text-sm text-stone-900">
                     {dept.name}
                   </span>
-                  <span className="text-xs text-gray-500 ml-2">
+                  <span className="text-xs text-stone-500 ml-2">
                     {dept.pm?.name || 'No PM'} · {dept.projects.length} project{dept.projects.length !== 1 ? 's' : ''}
                   </span>
                   {statusCountsString && (
-                    <span className="text-xs text-gray-400 ml-2">
+                    <span className="text-xs text-stone-400 ml-2">
                       ({statusCountsString})
                     </span>
                   )}
@@ -70,7 +70,7 @@ export function EditionListView({ departments }: EditionListViewProps) {
               </div>
               {/* Chevron */}
               <svg
-                className={`w-4 h-4 text-gray-400 transition-transform ${
+                className={`w-4 h-4 text-stone-400 transition-transform ${
                   isExpanded ? 'rotate-0' : '-rotate-90'
                 }`}
                 fill="none"
@@ -91,7 +91,7 @@ export function EditionListView({ departments }: EditionListViewProps) {
               <div className="divide-y divide-gray-100">
                 {dept.projects.length === 0 ? (
                   <div className="px-4 py-4 text-center">
-                    <p className="text-xs text-gray-400">No projects</p>
+                    <p className="text-xs text-stone-400">No projects</p>
                   </div>
                 ) : (
                   dept.projects.map((project) => {
@@ -101,11 +101,11 @@ export function EditionListView({ departments }: EditionListViewProps) {
                       <Link
                         key={project.id}
                         href={`/projects/${project.id}`}
-                        className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition-colors group"
+                        className="flex items-center justify-between px-4 py-2.5 hover:bg-stone-50 transition-colors group"
                       >
                         {/* Title + status badge */}
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <span className="text-sm text-gray-900 truncate group-hover:text-brand-700 transition-colors">
+                          <span className="text-sm text-stone-900 truncate group-hover:text-brand-700 transition-colors">
                             {project.title}
                           </span>
                           <span
@@ -117,7 +117,7 @@ export function EditionListView({ departments }: EditionListViewProps) {
 
                         {/* Owner + action hint */}
                         <div className="flex items-center gap-4 shrink-0 ml-4">
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-stone-500">
                             {project.owner.name}
                           </span>
                           {hint && (

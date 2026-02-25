@@ -90,25 +90,25 @@ export function UnifiedCommentPanel({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200">
-      <div className="px-4 py-3 border-b border-gray-200">
-        <h3 className="text-sm font-semibold text-gray-900">
+    <div className="bg-white rounded-xl border border-stone-200">
+      <div className="px-4 py-3 border-b border-stone-200">
+        <h3 className="text-sm font-semibold text-stone-900">
           Comments ({totalCount})
         </h3>
       </div>
 
       <div className="p-4 space-y-4 max-h-[500px] overflow-y-auto">
         {totalCount === 0 ? (
-          <p className="text-xs text-gray-400">No comments yet. Highlight text in the editor to add inline comments, or use the form below for general comments.</p>
+          <p className="text-xs text-stone-400">No comments yet. Highlight text in the editor to add inline comments, or use the form below for general comments.</p>
         ) : (
           groups.map((group) => (
             <div key={group.heading}>
               {/* Section divider */}
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+                <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider">
                   {group.heading}
                 </span>
-                <div className="flex-1 h-px bg-gray-100" />
+                <div className="flex-1 h-px bg-stone-100" />
               </div>
 
               <div className="space-y-3">
@@ -125,27 +125,27 @@ export function UnifiedCommentPanel({
                 {/* Section-level comments */}
                 {group.section.map((comment) => (
                   <div key={comment.id} className="flex gap-2">
-                    <div className="w-6 h-6 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
                       {comment.author.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-gray-900">{comment.author.name}</span>
-                        <span className="text-[10px] text-gray-400">
+                        <span className="text-xs font-medium text-stone-900">{comment.author.name}</span>
+                        <span className="text-[10px] text-stone-400">
                           {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
                         </span>
                         {comment.sectionHeading && (
-                          <span className="badge bg-gray-100 text-gray-500 text-[10px]">
+                          <span className="badge bg-stone-100 text-stone-500 text-[10px]">
                             {comment.sectionHeading}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-700 mt-0.5 whitespace-pre-wrap">{comment.content}</p>
+                      <p className="text-sm text-stone-700 mt-0.5 whitespace-pre-wrap">{comment.content}</p>
                       {comment.author.id === currentUserId && (
                         <button
                           type="button"
                           onClick={() => handleDeleteComment(comment.id)}
-                          className="text-xs text-gray-400 hover:text-red-500 mt-1"
+                          className="text-xs text-stone-400 hover:text-red-500 mt-1"
                         >
                           Delete
                         </button>
@@ -160,7 +160,7 @@ export function UnifiedCommentPanel({
       </div>
 
       {/* Add section-level comment form */}
-      <div className="px-4 py-3 border-t border-gray-200 space-y-2">
+      <div className="px-4 py-3 border-t border-stone-200 space-y-2">
         <select
           value={newCommentSectionId}
           onChange={(e) => setNewCommentSectionId(e.target.value)}

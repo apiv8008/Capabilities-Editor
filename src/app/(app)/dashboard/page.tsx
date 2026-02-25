@@ -49,21 +49,21 @@ export default async function DashboardPage() {
   // PM has no departments -- show empty state
   if (pmDepartments.length === 0) {
     return (
-      <div className="p-8 max-w-3xl">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-2">
+      <div className="p-8 max-w-3xl mx-auto">
+        <h1 className="text-3xl font-semibold tracking-tight text-stone-900 mb-2">
           My Dashboard
         </h1>
-        <p className="text-gray-500 mb-8">Your projects and action items</p>
+        <p className="text-stone-500 mb-8">Your projects and action items</p>
         <div className="card p-8 text-center">
-          <div className="text-gray-400 mb-3">
+          <div className="text-stone-400 mb-3">
             <svg className="w-12 h-12 mx-auto" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 0-.75 3.75m0 0-.75 3.75M17.25 7.5l.75 3.75m0 0 .75 3.75" />
             </svg>
           </div>
-          <p className="text-gray-600 font-medium mb-1">
+          <p className="text-stone-600 font-medium mb-1">
             No departments assigned
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone-500">
             You haven&apos;t been assigned to any departments yet. Contact your
             editor to get started.
           </p>
@@ -111,25 +111,25 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="p-8 max-w-5xl">
+    <div className="p-8 max-w-5xl mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">My Dashboard</h1>
-        <p className="text-gray-500 mt-1">Your projects and action items</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-stone-900">My Dashboard</h1>
+        <p className="text-stone-500 mt-1">Your projects and action items</p>
       </div>
 
       {/* Action Items Section */}
       <section className="mb-10">
         <div className="flex items-center gap-3 mb-4">
-          <h2 className="text-lg font-semibold text-gray-900">Action Items</h2>
-          <span className="badge bg-gray-100 text-gray-700">
+          <h2 className="text-xl font-semibold text-stone-900">Action Items</h2>
+          <span className="badge bg-stone-100 text-stone-700">
             {actionItems.length}
           </span>
         </div>
 
         {actionItems.length === 0 ? (
           <div className="card p-6 text-center">
-            <p className="text-gray-500">
+            <p className="text-stone-500">
               All caught up -- no projects need your attention right now.
             </p>
           </div>
@@ -143,16 +143,16 @@ export default async function DashboardPage() {
                 <Link
                   key={item.id}
                   href={`/projects/${item.id}`}
-                  className="card block p-4 hover:border-gray-300 hover:shadow-md transition-all group"
+                  className="card block p-4 hover:border-stone-300 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0 flex-1">
                       {/* Project title */}
-                      <div className="text-sm font-medium text-gray-900 group-hover:text-brand-700 transition-colors truncate">
+                      <div className="text-sm font-medium text-stone-900 group-hover:text-brand-700 transition-colors truncate">
                         {item.title}
                       </div>
                       {/* Context: edition / department */}
-                      <div className="text-xs text-gray-500 mt-0.5">
+                      <div className="text-xs text-stone-500 mt-0.5">
                         {item.editionName} / {item.departmentName}
                       </div>
                     </div>
@@ -167,7 +167,7 @@ export default async function DashboardPage() {
                         {hint.text}
                       </span>
                       {/* Updated timestamp */}
-                      <span className="text-xs text-gray-400 whitespace-nowrap">
+                      <span className="text-xs text-stone-400 whitespace-nowrap">
                         {formatDistanceToNow(new Date(item.updatedAt), {
                           addSuffix: true,
                         })}
@@ -183,7 +183,7 @@ export default async function DashboardPage() {
 
       {/* Full Project List */}
       <section>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+        <h2 className="text-xl font-semibold text-stone-900 mb-4">
           All Projects
         </h2>
 
@@ -194,7 +194,7 @@ export default async function DashboardPage() {
                 {/* Edition heading (only show if multiple editions) */}
                 {editionGroups.size > 1 && (
                   <div className="flex items-center gap-2 mb-4">
-                    <h3 className="text-base font-medium text-gray-800">
+                    <h3 className="text-base font-medium text-stone-800">
                       {edition.name}
                     </h3>
                     <span
@@ -211,10 +211,10 @@ export default async function DashboardPage() {
                     <div key={dept.id}>
                       {/* Department subheading */}
                       <div className="flex items-center gap-2 mb-3">
-                        <h4 className="text-sm font-medium text-gray-700">
+                        <h4 className="text-sm font-medium text-stone-700">
                           {dept.name}
                         </h4>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-stone-400">
                           {dept.projects.length}{' '}
                           {dept.projects.length === 1 ? 'project' : 'projects'}
                         </span>
@@ -230,7 +230,7 @@ export default async function DashboardPage() {
 
                       {dept.projects.length === 0 ? (
                         <div className="card p-4 text-center">
-                          <p className="text-sm text-gray-400">
+                          <p className="text-sm text-stone-400">
                             No projects in this department yet.
                           </p>
                         </div>

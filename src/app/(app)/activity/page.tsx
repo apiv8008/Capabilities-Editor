@@ -23,13 +23,13 @@ export default async function ActivityPage() {
   });
 
   return (
-    <div className="p-8 max-w-3xl">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-1">Activity</h1>
-      <p className="text-sm text-gray-500 mb-6">Audit trail of all actions across projects</p>
+    <div className="p-8 max-w-3xl mx-auto">
+      <h1 className="text-3xl font-semibold tracking-tight text-stone-900 mb-1">Activity</h1>
+      <p className="text-sm text-stone-500 mb-6">Audit trail of all actions across projects</p>
 
       {events.length === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-gray-400">No activity yet</p>
+          <p className="text-stone-400">No activity yet</p>
         </div>
       ) : (
         <div className="space-y-0">
@@ -43,7 +43,7 @@ export default async function ActivityPage() {
               <div key={event.id}>
                 {isNewDay && (
                   <div className="py-2 mt-4 first:mt-0">
-                    <span className="text-xs font-medium text-gray-500">
+                    <span className="text-xs font-medium text-stone-500">
                       {new Date(event.createdAt).toLocaleDateString('en-US', {
                         weekday: 'long',
                         month: 'short',
@@ -52,14 +52,14 @@ export default async function ActivityPage() {
                     </span>
                   </div>
                 )}
-                <div className="flex gap-3 py-2.5 border-b border-gray-100 last:border-0">
-                  <div className="w-7 h-7 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-medium flex-shrink-0">
+                <div className="flex gap-3 py-2.5 border-b border-stone-100 last:border-0">
+                  <div className="w-7 h-7 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-xs font-medium flex-shrink-0">
                     {event.user.name.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="text-sm">
-                      <span className="font-medium text-gray-900">{event.user.name}</span>{' '}
-                      <span className="text-gray-600">
+                      <span className="font-medium text-stone-900">{event.user.name}</span>{' '}
+                      <span className="text-stone-600">
                         {ACTION_LABELS[event.action] || event.action}
                       </span>{' '}
                       {event.project ? (
@@ -70,13 +70,13 @@ export default async function ActivityPage() {
                           {event.project.title}
                         </Link>
                       ) : (
-                        <span className="text-gray-500">system event</span>
+                        <span className="text-stone-500">system event</span>
                       )}
                     </div>
                     {event.details && (
-                      <p className="text-xs text-gray-500 mt-0.5">{event.details}</p>
+                      <p className="text-xs text-stone-500 mt-0.5">{event.details}</p>
                     )}
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-stone-400">
                       {formatDistanceToNow(event.createdAt, { addSuffix: true })}
                     </span>
                   </div>

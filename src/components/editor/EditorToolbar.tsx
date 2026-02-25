@@ -24,9 +24,9 @@ function ToolbarButton({ onClick, active, disabled, label, title, className }: T
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className={`px-2 py-1 text-xs font-medium rounded hover:bg-gray-100 transition-colors ${
+      className={`px-2 py-1 text-xs font-medium rounded hover:bg-stone-100 transition-colors ${
         active ? 'bg-brand-100 text-brand-700' : ''
-      } ${disabled ? 'text-gray-400 cursor-not-allowed hover:bg-transparent' : ''} ${className || ''}`}
+      } ${disabled ? 'text-stone-400 cursor-not-allowed hover:bg-transparent' : ''} ${className || ''}`}
     >
       {label}
     </button>
@@ -34,7 +34,7 @@ function ToolbarButton({ onClick, active, disabled, label, title, className }: T
 }
 
 function ToolbarDivider() {
-  return <div className="w-px h-5 bg-gray-300 mx-1" />;
+  return <div className="w-px h-5 bg-stone-300 mx-1" />;
 }
 
 export function EditorToolbar({ editor, onAddComment, disabled }: EditorToolbarProps) {
@@ -49,7 +49,7 @@ export function EditorToolbar({ editor, onAddComment, disabled }: EditorToolbarP
   }
 
   return (
-    <div className="flex items-center gap-1 p-2 border-b border-gray-200 bg-white sticky top-0 z-10 flex-wrap">
+    <div className="flex items-center gap-1 p-2 border-b border-stone-200 bg-white sticky top-0 z-10 flex-wrap">
       {/* Text formatting */}
       <ToolbarButton
         onClick={() => run(() => editor.chain().focus().toggleBold().run())}

@@ -52,13 +52,13 @@ export function EditionSwitcher({ currentEditionId }: { currentEditionId?: strin
 
   if (loading) {
     return (
-      <div className="text-xs text-gray-400 py-1">Loading editions...</div>
+      <div className="text-xs text-stone-400 py-1">Loading editions...</div>
     );
   }
 
   if (editions.length === 0) {
     return (
-      <div className="text-xs text-gray-400 py-1">No editions yet</div>
+      <div className="text-xs text-stone-400 py-1">No editions yet</div>
     );
   }
 
@@ -66,14 +66,14 @@ export function EditionSwitcher({ currentEditionId }: { currentEditionId?: strin
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-2.5 py-1.5 text-sm font-medium text-gray-700 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200"
+        className="w-full flex items-center justify-between px-2.5 py-1.5 text-sm font-medium text-stone-700 bg-stone-50 rounded-lg hover:bg-stone-100 transition-colors border border-stone-200"
       >
         <span className="truncate">{displayName}</span>
-        <ChevronIcon className="w-4 h-4 text-gray-400 shrink-0 ml-1" />
+        <ChevronIcon className="w-4 h-4 text-stone-400 shrink-0 ml-1" />
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
+        <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-200 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
           {editions.map((edition) => {
             const isActive = edition.id === currentEditionId;
             const status = edition.status as EditionStatus;
@@ -81,13 +81,13 @@ export function EditionSwitcher({ currentEditionId }: { currentEditionId?: strin
               <button
                 key={edition.id}
                 onClick={() => handleSelect(edition.id)}
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-gray-50 transition-colors flex items-center justify-between gap-2 ${
-                  isActive ? 'bg-brand-50 font-medium text-brand-700' : 'text-gray-700'
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-stone-50 transition-colors flex items-center justify-between gap-2 ${
+                  isActive ? 'bg-brand-50 font-medium text-brand-700' : 'text-stone-700'
                 }`}
               >
                 <div className="min-w-0">
                   <div className="truncate">{edition.name}</div>
-                  <div className="text-xs text-gray-400 mt-0.5">
+                  <div className="text-xs text-stone-400 mt-0.5">
                     {edition._count.departments} dept{edition._count.departments !== 1 ? 's' : ''}
                   </div>
                 </div>

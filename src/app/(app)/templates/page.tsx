@@ -7,11 +7,11 @@ export default async function TemplatesPage() {
   const templates = await prisma.template.findMany({ orderBy: { name: 'asc' } });
 
   return (
-    <div className="p-8 max-w-4xl">
+    <div className="p-8 max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Templates</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <h1 className="text-3xl font-semibold tracking-tight text-stone-900">Templates</h1>
+          <p className="text-sm text-stone-500 mt-0.5">
             Start from a template to ensure consistent project structure
           </p>
         </div>
@@ -24,7 +24,7 @@ export default async function TemplatesPage() {
 
       {templates.length === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-gray-400 mb-2">No templates yet</p>
+          <p className="text-stone-400 mb-2">No templates yet</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4">
@@ -34,13 +34,13 @@ export default async function TemplatesPage() {
               <div key={template.id} className="card p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-900">{template.name}</h3>
-                    <p className="text-xs text-gray-500 mt-0.5">{template.description}</p>
+                    <h3 className="text-sm font-semibold text-stone-900">{template.name}</h3>
+                    <p className="text-xs text-stone-500 mt-0.5">{template.description}</p>
                     <div className="flex flex-wrap gap-1.5 mt-3">
                       {sections.map((s, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 bg-gray-100 rounded text-xs text-gray-600"
+                          className="px-2 py-0.5 bg-stone-100 rounded text-xs text-stone-600"
                         >
                           {s.heading}
                         </span>

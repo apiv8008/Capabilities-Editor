@@ -90,30 +90,30 @@ export default async function EditionBoardPage({
       )}
 
       {/* Edition header */}
-      <div className="px-6 py-5 border-b border-gray-200 bg-white">
+      <div className="px-6 py-5 border-b border-stone-200 bg-white">
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-gray-900">
+              <h1 className="text-xl font-semibold text-stone-900">
                 {edition.name}
               </h1>
               <span className={`badge ${EDITION_STATUS_COLORS[editionStatus]}`}>
                 {EDITION_STATUS_LABELS[editionStatus]}
               </span>
             </div>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-stone-500 mt-1">
               {totalDepartments} department{totalDepartments !== 1 ? 's' : ''} · {totalProjects} project{totalProjects !== 1 ? 's' : ''}
             </p>
           </div>
 
           {/* View toggle */}
-          <div className="flex items-center bg-gray-100 rounded-lg p-0.5">
+          <div className="flex items-center bg-stone-100 rounded-lg p-0.5">
             <Link
               href={`/editions/${edition.id}?view=kanban`}
               className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 currentView === 'kanban'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-white text-stone-900 shadow-sm'
+                  : 'text-stone-500 hover:text-stone-700'
               }`}
             >
               Board
@@ -122,8 +122,8 @@ export default async function EditionBoardPage({
               href={`/editions/${edition.id}?view=list`}
               className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 currentView === 'list'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-white text-stone-900 shadow-sm'
+                  : 'text-stone-500 hover:text-stone-700'
               }`}
             >
               List
@@ -138,7 +138,7 @@ export default async function EditionBoardPage({
           /* Empty state: no departments */
           <div className="flex items-center justify-center h-full">
             <div className="text-center">
-              <div className="text-gray-400 mb-2">
+              <div className="text-stone-400 mb-2">
                 <svg
                   className="w-12 h-12 mx-auto"
                   fill="none"
@@ -153,8 +153,8 @@ export default async function EditionBoardPage({
                   />
                 </svg>
               </div>
-              <p className="text-gray-600 font-medium">No departments yet</p>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-stone-600 font-medium">No departments yet</p>
+              <p className="text-sm text-stone-400 mt-1">
                 Add departments to get started.
               </p>
             </div>

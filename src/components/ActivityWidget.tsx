@@ -22,27 +22,25 @@ const ACTION_LABELS: Record<string, string> = {
 
 export function ActivityWidget({ events }: { events: ActivityEvent[] }) {
   return (
-    <div className="card p-4">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
-        Activity
-      </h3>
+    <div className="card p-5">
+      <h3 className="section-label mb-4">Activity</h3>
 
       {events.length === 0 ? (
-        <p className="text-xs text-gray-400">No activity yet</p>
+        <p className="text-sm text-stone-400">No activity yet</p>
       ) : (
         <div className="space-y-3">
           {events.map((event) => (
-            <div key={event.id} className="flex gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-gray-300 mt-1.5 flex-shrink-0" />
+            <div key={event.id} className="flex gap-2.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-stone-300 mt-2 flex-shrink-0" />
               <div>
-                <div className="text-xs text-gray-700">
-                  <span className="font-medium">{event.userName}</span>{' '}
+                <div className="text-sm text-stone-700">
+                  <span className="font-medium text-stone-900">{event.userName}</span>{' '}
                   {ACTION_LABELS[event.action] || event.action}
                 </div>
                 {event.details && event.action === 'status_changed' && (
-                  <div className="text-xs text-gray-500">{event.details}</div>
+                  <div className="text-xs text-stone-500 mt-0.5">{event.details}</div>
                 )}
-                <div className="text-xs text-gray-400">
+                <div className="text-xs text-stone-400 mt-0.5">
                   {formatDistanceToNow(new Date(event.createdAt), { addSuffix: true })}
                 </div>
               </div>

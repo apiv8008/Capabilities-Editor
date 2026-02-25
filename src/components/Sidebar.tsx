@@ -31,18 +31,18 @@ export function Sidebar({ user }: { user: { id: string; name: string; role: stri
   }
 
   return (
-    <aside className="w-56 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-      <div className="p-4 border-b border-gray-200">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-bold">
+    <aside className="w-56 bg-white border-r border-stone-200 flex flex-col h-screen sticky top-0">
+      <div className="p-4 border-b border-stone-200">
+        <Link href="/" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center text-sm font-bold">
             CE
           </div>
-          <span className="font-semibold text-sm text-gray-900">Cap Editor</span>
+          <span className="font-semibold text-base text-stone-900">Cap Editor</span>
         </Link>
       </div>
 
       {user.role === 'editor' && (
-        <div className="px-3 py-2 border-b border-gray-200">
+        <div className="px-3 py-2.5 border-b border-stone-200">
           <EditionSwitcher currentEditionId={currentEditionId} />
         </div>
       )}
@@ -58,10 +58,10 @@ export function Sidebar({ user }: { user: { id: string; name: string; role: stri
               key={item.href}
               href={item.href}
               className={clsx(
-                'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors',
+                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-150',
                 isActive
-                  ? 'bg-brand-50 text-brand-700 font-medium'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                  ? 'bg-brand-50 text-brand-700 font-semibold'
+                  : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
               )}
             >
               <item.icon className="w-4 h-4" />
@@ -71,19 +71,19 @@ export function Sidebar({ user }: { user: { id: string; name: string; role: stri
         })}
       </nav>
 
-      <div className="p-3 border-t border-gray-200">
-        <div className="flex items-center gap-2 px-3 py-2">
-          <div className="w-7 h-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-medium">
+      <div className="p-3 border-t border-stone-200">
+        <div className="flex items-center gap-2.5 px-3 py-2">
+          <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-200 flex items-center justify-center text-xs font-medium">
             {user.name.charAt(0)}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium text-gray-900 truncate">{user.name}</div>
-            <div className="text-xs text-gray-500 capitalize">{user.role}</div>
+            <div className="text-sm font-medium text-stone-900 truncate">{user.name}</div>
+            <div className="text-xs text-stone-500 capitalize">{user.role}</div>
           </div>
         </div>
         <button
           onClick={handleLogout}
-          className="w-full mt-1 px-3 py-1.5 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors text-left"
+          className="w-full mt-1 px-3 py-1.5 text-xs text-stone-500 hover:text-stone-700 hover:bg-stone-100 rounded-xl transition-colors text-left"
         >
           Sign out
         </button>
